@@ -146,6 +146,11 @@ don't have, and password sign-in now needs MFA on every connection.
    ```
    To get the account identifier, run
    `select current_organization_name() || '-' || current_account_name();`.
+   `SNOWFLAKE_USER` must be your **login name** (the `LOGIN_NAME` row of
+   `desc user <name>`), which on trial accounts is often your email address.
+   If it's wrong, Snowflake rejects the key with `JWT_TOKEN_INVALID_USER_IN_ISSUER`;
+   `select system$get_login_failure_details('<error id>');` shows the reason
+   for any failed sign-in.
 
 The key files stay in `~/.dbt`, outside the repository. Never commit them.
 
