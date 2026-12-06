@@ -117,15 +117,37 @@ PASS: injected_errors.csv matches the data exactly
 
 ### 3. dbt
 
-```bash
-pip install dbt-snowflake
-cp dbt_project/profiles.yml.example ~/.dbt/profiles.yml
-export SNOWFLAKE_ACCOUNT=... SNOWFLAKE_USER=...
-cd dbt_project
-dbt deps
-dbt debug
-dbt build --select stg_partner_bordereaux__hospital_a_claims
-```
+dbt signs in with a key pair. Browser sign-in needs SSO, which trial accounts
+don't have, and password sign-in now needs MFA on every connection.
+
+1. Make a key pair. On Windows, Git for Windows includes `openssl` in
+   `C:\Program Files\Git\usr\bin\`.
+   ```bash
+   mkdir -p ~/.dbt
+   openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out ~/.dbt/snowflake_dev_key.p8
+   openssl pkey -in ~/.dbt/snowflake_dev_key.p8 -pubout -out ~/.dbt/snowflake_dev_key.pub
+   ```
+2. In Snowsight, attach the public key to your user. Paste the text between
+   the `BEGIN` and `END` lines of the `.pub` file:
+   ```sql
+   use role ACCOUNTADMIN;
+   alter user <YOUR_USERNAME> set rsa_public_key = 'MIIBIjANBgkq...';
+   ```
+3. Install dbt (Python 3.12 or 3.13) and connect:
+   ```bash
+   pip install dbt-snowflake
+   cp dbt_project/profiles.yml.example ~/.dbt/profiles.yml
+   export SNOWFLAKE_ACCOUNT=ORGNAME-ACCOUNTNAME SNOWFLAKE_USER=...
+   export SNOWFLAKE_PRIVATE_KEY_PATH=~/.dbt/snowflake_dev_key.p8
+   cd dbt_project
+   dbt deps
+   dbt debug
+   dbt build --select stg_partner_bordereaux__hospital_a_claims
+   ```
+   To get the account identifier, run
+   `select current_organization_name() || '-' || current_account_name();`.
+
+The key files stay in `~/.dbt`, outside the repository. Never commit them.
 
 Targets: `dev` (your own `DBT_<NAME>_*` schemas), `ci` (one schema per pull
 request) and `prod` (clean `STAGING`, `INTERMEDIATE`, `MARTS` names). The

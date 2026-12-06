@@ -3,19 +3,23 @@
 #
 # Environment variables to set:
 #   SNOWFLAKE_ACCOUNT      e.g. abc12345.eu-west-2.aws (or orgname-accountname)
-#   SNOWFLAKE_USER         your login (dev) or DBT_CI_USER (ci/prod)
-#   SNOWFLAKE_PRIVATE_KEY  contents of dbt_ci_key.p8 (ci/prod only)
+#   SNOWFLAKE_USER               your login (dev) or DBT_CI_USER (ci/prod)
+#   SNOWFLAKE_PRIVATE_KEY_PATH   path to your own key file, e.g. ~/.dbt/snowflake_dev_key.p8 (dev only)
+#   SNOWFLAKE_PRIVATE_KEY        contents of dbt_ci_key.p8 (ci/prod only)
+#
+# All targets sign in with a key pair. Browser sign-in (externalbrowser) needs
+# SSO, which trial accounts don't have. See "Connect dbt" in the README.
 
 medicover:
   target: dev
   outputs:
 
-    # Your own development schema. Opens a browser to sign in.
+    # Your own development schema. Signs in with your personal key pair.
     dev:
       type: snowflake
       account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
       user: "{{ env_var('SNOWFLAKE_USER') }}"
-      authenticator: externalbrowser
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
       role: TRANSFORMER
       warehouse: TRANSFORM_WH
       database: ANALYTICS
