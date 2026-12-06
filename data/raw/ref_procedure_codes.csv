@@ -1,0 +1,31 @@
+procedure_code,description,specialty,typical_min_cost_gbp,typical_max_cost_gbp
+W37.1,Primary total hip replacement using cement,Orthopaedics,11000,15000
+W38.1,Primary total hip replacement not using cement,Orthopaedics,11500,15500
+W40.1,Primary total knee replacement using cement,Orthopaedics,12000,16000
+W41.1,Primary total knee replacement not using cement,Orthopaedics,12500,16500
+W82.1,Arthroscopic meniscectomy,Orthopaedics,2500,4000
+W87.1,Diagnostic arthroscopy of knee,Orthopaedics,2000,3200
+V25.2,Primary posterior decompression of lumbar spine,Spinal,9000,14000
+A65.1,Carpal tunnel release,Hand surgery,1500,2500
+T52.1,Palmar fasciectomy,Hand surgery,3000,5000
+T20.1,Primary repair of inguinal hernia with mesh,General surgery,2500,4000
+T20.2,Primary repair of inguinal hernia with sutures,General surgery,2300,3600
+J18.3,Total cholecystectomy,General surgery,5000,8000
+H01.1,Emergency excision of abnormal appendix,General surgery,4000,7000
+H51.1,Haemorrhoidectomy,General surgery,2000,3500
+L85.1,Ligation of long saphenous vein,Vascular,2500,4000
+S06.9,Excision of lesion of skin,Dermatology,400,1000
+B28.2,Excision of lesion of breast,Breast surgery,2000,3500
+H22.1,Colonoscopy with biopsy,Gastroenterology,1000,2000
+G45.1,Upper GI endoscopy with biopsy,Gastroenterology,800,1500
+M45.9,Diagnostic cystoscopy,Urology,800,1500
+U21.1,Magnetic resonance imaging,Radiology,400,900
+M65.3,Endoscopic resection of prostate,Urology,5000,7000
+Q07.4,Total abdominal hysterectomy,Gynaecology,7000,10000
+C71.2,Phacoemulsification of lens (cataract),Ophthalmology,2000,3500
+E03.6,Septoplasty of nose,ENT,3000,4500
+F34.1,Bilateral tonsillectomy,ENT,2500,4000
+D15.1,Myringotomy with insertion of grommets,ENT,1500,2500
+K63.1,Coronary angiography,Cardiology,2000,3500
+K75.1,Coronary angioplasty with drug-eluting stents,Cardiology,8000,12000
+K40.1,Coronary artery bypass graft (one vessel),Cardiology,20000,30000

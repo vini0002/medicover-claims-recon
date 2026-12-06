@@ -1,0 +1,4 @@
+provider_id,provider_name,region,bordereau_format,date_format,amount_unit,contract_start_date
+PRV001,Ashdown Vale Hospitals,South East,csv,dd/mm/yyyy,GBP,2019-04-01
+PRV002,Meridian Bay Health,North West,json,yyyy-mm-dd (ISO 8601),pence,2021-01-01
+PRV003,Thornfield Clinics Group,Yorkshire and the Humber,csv,yyyy-mm-dd,GBP,2022-07-01

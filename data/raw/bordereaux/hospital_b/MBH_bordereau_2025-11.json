@@ -1,0 +1,2121 @@
+{
+  "provider": {
+    "code": "PRV002",
+    "name": "Meridian Bay Health"
+  },
+  "bordereauPeriod": "2025-11",
+  "generatedAt": "2025-12-06T06:30:00Z",
+  "currency": "GBP",
+  "amountUnit": "pence",
+  "claimCount": 124,
+  "claims": [
+    {
+      "claimId": "MBH00000837",
+      "patient": {
+        "memberId": "MC100822",
+        "surname": "Pratt",
+        "dateOfBirth": "1976-08-25"
+      },
+      "authorisationRef": "PA0002351",
+      "procedure": {
+        "opcsCode": "M45.9"
+      },
+      "diagnosis": {
+        "icd10Code": "R31"
+      },
+      "treatmentDate": "2025-10-01",
+      "amountPence": 89747
+    },
+    {
+      "claimId": "MBH00000838",
+      "patient": {
+        "memberId": "MC101126",
+        "surname": "Butler",
+        "dateOfBirth": "1946-06-18"
+      },
+      "authorisationRef": "PA0002381",
+      "procedure": {
+        "opcsCode": "A65.1"
+      },
+      "diagnosis": {
+        "icd10Code": "G56.0"
+      },
+      "treatmentDate": "2025-10-02",
+      "amountPence": 190241
+    },
+    {
+      "claimId": "MBH00000839",
+      "patient": {
+        "memberId": "MC101232",
+        "surname": "Roberts",
+        "dateOfBirth": "1966-03-16"
+      },
+      "authorisationRef": "PA0002468",
+      "procedure": {
+        "opcsCode": "M45.9"
+      },
+      "diagnosis": {
+        "icd10Code": "R31"
+      },
+      "treatmentDate": "2025-10-02",
+      "amountPence": 121712
+    },
+    {
+      "claimId": "MBH00000840",
+      "patient": {
+        "memberId": "MC101940",
+        "surname": "Begum",
+        "dateOfBirth": "1991-02-11"
+      },
+      "authorisationRef": "PA0002474",
+      "procedure": {
+        "opcsCode": "K63.1"
+      },
+      "diagnosis": {
+        "icd10Code": "R07.4"
+      },
+      "treatmentDate": "2025-10-02",
+      "amountPence": 212371
+    },
+    {
+      "claimId": "MBH00000841",
+      "patient": {
+        "memberId": "MC101161",
+        "surname": "Alexander",
+        "dateOfBirth": "1995-11-12"
+      },
+      "authorisationRef": "PA0002623",
+      "procedure": {
+        "opcsCode": "W82.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M23.2"
+      },
+      "treatmentDate": "2025-10-06",
+      "amountPence": 298973
+    },
+    {
+      "claimId": "MBH00000842",
+      "patient": {
+        "memberId": "MC101460",
+        "surname": "Robinson",
+        "dateOfBirth": "1957-08-19"
+      },
+      "authorisationRef": "PA0002383",
+      "procedure": {
+        "opcsCode": "S06.9"
+      },
+      "diagnosis": {
+        "icd10Code": "D22.9"
+      },
+      "treatmentDate": "2025-10-06",
+      "amountPence": 72874
+    },
+    {
+      "claimId": "MBH00000843",
+      "patient": {
+        "memberId": "MC101653",
+        "surname": "Palmer",
+        "dateOfBirth": "1998-09-08"
+      },
+      "authorisationRef": "PA0002472",
+      "procedure": {
+        "opcsCode": "V25.2"
+      },
+      "diagnosis": {
+        "icd10Code": "M48.0"
+      },
+      "treatmentDate": "2025-10-06",
+      "amountPence": 997062
+    },
+    {
+      "claimId": "MBH00000844",
+      "patient": {
+        "memberId": "MC101973",
+        "surname": "Dixon",
+        "dateOfBirth": "1960-06-24"
+      },
+      "authorisationRef": "PA0002608",
+      "procedure": {
+        "opcsCode": "T20.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K40.9"
+      },
+      "treatmentDate": "2025-10-06",
+      "amountPence": 254479
+    },
+    {
+      "claimId": "MBH00000845",
+      "patient": {
+        "memberId": "MC101818",
+        "surname": "Taylor",
+        "dateOfBirth": "1999-05-30"
+      },
+      "authorisationRef": "PA0002637",
+      "procedure": {
+        "opcsCode": "H22.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K57.3"
+      },
+      "treatmentDate": "2025-10-09",
+      "amountPence": 99088
+    },
+    {
+      "claimId": "MBH00000846",
+      "patient": {
+        "memberId": "MC101065",
+        "surname": "Moss",
+        "dateOfBirth": "1979-07-28"
+      },
+      "authorisationRef": "PA0002613",
+      "procedure": {
+        "opcsCode": "W41.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M17.1"
+      },
+      "treatmentDate": "2025-10-10",
+      "amountPence": 1404262
+    },
+    {
+      "claimId": "MBH00000847",
+      "patient": {
+        "memberId": "MC100513",
+        "surname": "Blackburn",
+        "dateOfBirth": "1952-08-14"
+      },
+      "authorisationRef": "PA0002439",
+      "procedure": {
+        "opcsCode": "M45.9"
+      },
+      "diagnosis": {
+        "icd10Code": "R31"
+      },
+      "treatmentDate": "2025-10-11",
+      "amountPence": 126582
+    },
+    {
+      "claimId": "MBH00000848",
+      "patient": {
+        "memberId": "MC101830",
+        "surname": "Allen",
+        "dateOfBirth": "1964-02-19"
+      },
+      "authorisationRef": "PA0002497",
+      "procedure": {
+        "opcsCode": "M65.3"
+      },
+      "diagnosis": {
+        "icd10Code": "N40"
+      },
+      "treatmentDate": "2025-10-11",
+      "amountPence": 431725
+    },
+    {
+      "claimId": "MBH00000849",
+      "patient": {
+        "memberId": "MC100567",
+        "surname": "Parkinson",
+        "dateOfBirth": "1993-04-02"
+      },
+      "authorisationRef": "PA0002653",
+      "procedure": {
+        "opcsCode": "G45.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K21.9"
+      },
+      "treatmentDate": "2025-10-12",
+      "amountPence": 88937
+    },
+    {
+      "claimId": "MBH00000850",
+      "patient": {
+        "memberId": "MC101861",
+        "surname": "Hawkins",
+        "dateOfBirth": "1958-02-06"
+      },
+      "authorisationRef": "PA0002540",
+      "procedure": {
+        "opcsCode": "M45.9"
+      },
+      "diagnosis": {
+        "icd10Code": "R31"
+      },
+      "treatmentDate": "2025-10-14",
+      "amountPence": 107593
+    },
+    {
+      "claimId": "MBH00000851",
+      "patient": {
+        "memberId": "MC100467",
+        "surname": "Randall",
+        "dateOfBirth": "1997-02-13"
+      },
+      "authorisationRef": "PA0002513",
+      "procedure": {
+        "opcsCode": "W41.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M17.1"
+      },
+      "treatmentDate": "2025-10-16",
+      "amountPence": 1325619
+    },
+    {
+      "claimId": "MBH00000852",
+      "patient": {
+        "memberId": "MC101269",
+        "surname": "Chapman",
+        "dateOfBirth": "1991-12-06"
+      },
+      "authorisationRef": "PA0002481",
+      "procedure": {
+        "opcsCode": "T20.2"
+      },
+      "diagnosis": {
+        "icd10Code": "K40.9"
+      },
+      "treatmentDate": "2025-10-16",
+      "amountPence": 431864
+    },
+    {
+      "claimId": "MBH00000853",
+      "patient": {
+        "memberId": "MC101632",
+        "surname": "Nicholson",
+        "dateOfBirth": "1997-04-20"
+      },
+      "authorisationRef": "PA0002739",
+      "procedure": {
+        "opcsCode": "T20.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K40.9"
+      },
+      "treatmentDate": "2025-10-18",
+      "amountPence": 282051
+    },
+    {
+      "claimId": "MBH00000854",
+      "patient": {
+        "memberId": "MC100067",
+        "surname": "Thomas",
+        "dateOfBirth": "1946-11-08"
+      },
+      "authorisationRef": "PA0002711",
+      "procedure": {
+        "opcsCode": "J18.3"
+      },
+      "diagnosis": {
+        "icd10Code": "K80.2"
+      },
+      "treatmentDate": "2025-10-20",
+      "amountPence": 661366
+    },
+    {
+      "claimId": "MBH00000855",
+      "patient": {
+        "memberId": "MC101253",
+        "surname": "Cox",
+        "dateOfBirth": "1961-01-03"
+      },
+      "authorisationRef": "PA0002536",
+      "procedure": {
+        "opcsCode": "H22.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K57.3"
+      },
+      "treatmentDate": "2025-10-20",
+      "amountPence": 116656
+    },
+    {
+      "claimId": "MBH00000856",
+      "patient": {
+        "memberId": "MC100337",
+        "surname": "Smith",
+        "dateOfBirth": "2001-10-29"
+      },
+      "authorisationRef": "PA0002573",
+      "procedure": {
+        "opcsCode": "T20.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K40.9"
+      },
+      "treatmentDate": "2025-10-21",
+      "amountPence": 361216
+    },
+    {
+      "claimId": "MBH00000911",
+      "patient": {
+        "memberId": "MC101104",
+        "surname": "Townsend",
+        "dateOfBirth": "1997-11-27"
+      },
+      "authorisationRef": "PA0002854",
+      "procedure": {
+        "opcsCode": "M45.9"
+      },
+      "diagnosis": {
+        "icd10Code": "R31"
+      },
+      "treatmentDate": "2025-11-14",
+      "amountPence": 143062
+    },
+    {
+      "claimId": "MBH00000857",
+      "patient": {
+        "memberId": "MC101568",
+        "surname": "Hudson",
+        "dateOfBirth": "1989-07-31"
+      },
+      "authorisationRef": "PA0002689",
+      "procedure": {
+        "opcsCode": "T20.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K40.9"
+      },
+      "treatmentDate": "2025-10-21",
+      "amountPence": 321996
+    },
+    {
+      "claimId": "MBH00000858",
+      "patient": {
+        "memberId": "MC100980",
+        "surname": "Allen",
+        "dateOfBirth": "1979-12-21"
+      },
+      "authorisationRef": "PA0002576",
+      "procedure": {
+        "opcsCode": "S06.9"
+      },
+      "diagnosis": {
+        "icd10Code": "D22.9"
+      },
+      "treatmentDate": "2025-10-22",
+      "amountPence": 74083
+    },
+    {
+      "claimId": "MBH00000859",
+      "patient": {
+        "memberId": "MC100127",
+        "surname": "Gibson",
+        "dateOfBirth": "1993-02-03"
+      },
+      "authorisationRef": "PA0002609",
+      "procedure": {
+        "opcsCode": "C71.2"
+      },
+      "diagnosis": {
+        "icd10Code": "H25.9"
+      },
+      "treatmentDate": "2025-10-23",
+      "amountPence": 224525
+    },
+    {
+      "claimId": "MBH00000860",
+      "patient": {
+        "memberId": "MC100915",
+        "surname": "Gill",
+        "dateOfBirth": "1949-09-27"
+      },
+      "authorisationRef": "PA0002533",
+      "procedure": {
+        "opcsCode": "U21.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M54.5"
+      },
+      "treatmentDate": "2025-10-23",
+      "amountPence": 41266
+    },
+    {
+      "claimId": "MBH00000861",
+      "patient": {
+        "memberId": "MC101973",
+        "surname": "Dixon",
+        "dateOfBirth": "1960-06-24"
+      },
+      "authorisationRef": "PA0002569",
+      "procedure": {
+        "opcsCode": "H01.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K35.8"
+      },
+      "treatmentDate": "2025-10-23",
+      "amountPence": 626035
+    },
+    {
+      "claimId": "MBH00000862",
+      "patient": {
+        "memberId": "MC101804",
+        "surname": "Martin",
+        "dateOfBirth": "1977-05-07"
+      },
+      "authorisationRef": "PA0002763",
+      "procedure": {
+        "opcsCode": "S06.9"
+      },
+      "diagnosis": {
+        "icd10Code": "D22.9"
+      },
+      "treatmentDate": "2025-10-24",
+      "amountPence": 38358
+    },
+    {
+      "claimId": "MBH00001059",
+      "patient": {
+        "memberId": "MC101389",
+        "surname": "Cole",
+        "dateOfBirth": "1957-06-26"
+      },
+      "authorisationRef": "PA0002803",
+      "procedure": {
+        "opcsCode": "T20.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K40.9"
+      },
+      "treatmentDate": "2025-10-28",
+      "amountPence": 220752
+    },
+    {
+      "claimId": "MBH00000863",
+      "patient": {
+        "memberId": "MC100005",
+        "surname": "Palmer",
+        "dateOfBirth": "1955-01-14"
+      },
+      "authorisationRef": "PA0002570",
+      "procedure": {
+        "opcsCode": "G45.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K21.9"
+      },
+      "treatmentDate": "2025-10-25",
+      "amountPence": 79988
+    },
+    {
+      "claimId": "MBH00000864",
+      "patient": {
+        "memberId": "MC100781",
+        "surname": "Cole",
+        "dateOfBirth": "1996-06-11"
+      },
+      "authorisationRef": "PA0002630",
+      "procedure": {
+        "opcsCode": "C71.2"
+      },
+      "diagnosis": {
+        "icd10Code": "H25.9"
+      },
+      "treatmentDate": "2025-10-26",
+      "amountPence": 265984
+    },
+    {
+      "claimId": "MBH00000865",
+      "patient": {
+        "memberId": "MC101446",
+        "surname": "Webb",
+        "dateOfBirth": "1974-07-10"
+      },
+      "authorisationRef": "PA0002676",
+      "procedure": {
+        "opcsCode": "W87.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M23.2"
+      },
+      "treatmentDate": "2025-10-26",
+      "amountPence": 202444
+    },
+    {
+      "claimId": "MBH00000866",
+      "patient": {
+        "memberId": "MC101729",
+        "surname": "Wilkinson",
+        "dateOfBirth": "1973-03-03"
+      },
+      "authorisationRef": null,
+      "procedure": {
+        "opcsCode": "C71.2"
+      },
+      "diagnosis": {
+        "icd10Code": "H25.9"
+      },
+      "treatmentDate": "2025-10-26",
+      "amountPence": 205377
+    },
+    {
+      "claimId": "MBH00000867",
+      "patient": {
+        "memberId": "MC100755",
+        "surname": "Butler",
+        "dateOfBirth": "1950-03-06"
+      },
+      "authorisationRef": "PA0002583",
+      "procedure": {
+        "opcsCode": "H22.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K63.5"
+      },
+      "treatmentDate": "2025-10-27",
+      "amountPence": 167062
+    },
+    {
+      "claimId": "MBH00000868",
+      "patient": {
+        "memberId": "MC100773",
+        "surname": "Marshall",
+        "dateOfBirth": "2002-02-06"
+      },
+      "authorisationRef": "PA0002757",
+      "procedure": {
+        "opcsCode": "T20.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K40.9"
+      },
+      "treatmentDate": "2025-10-29",
+      "amountPence": 354123
+    },
+    {
+      "claimId": "MBH00000869",
+      "patient": {
+        "memberId": "MC101344",
+        "surname": "Ross",
+        "dateOfBirth": "1993-01-04"
+      },
+      "authorisationRef": "PA0002787",
+      "procedure": {
+        "opcsCode": "U21.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M48.0"
+      },
+      "treatmentDate": "2025-10-30",
+      "amountPence": 78869
+    },
+    {
+      "claimId": "MBH00000870",
+      "patient": {
+        "memberId": "MC101045",
+        "surname": "Davies",
+        "dateOfBirth": "1968-06-12"
+      },
+      "authorisationRef": "PA0002845",
+      "procedure": {
+        "opcsCode": "J18.3"
+      },
+      "diagnosis": {
+        "icd10Code": "K80.2"
+      },
+      "treatmentDate": "2025-10-31",
+      "amountPence": 571786
+    },
+    {
+      "claimId": "MBH00000871",
+      "patient": {
+        "memberId": "MC101064",
+        "surname": "Field",
+        "dateOfBirth": "1946-02-02"
+      },
+      "authorisationRef": "PA0002717",
+      "procedure": {
+        "opcsCode": "K40.1"
+      },
+      "diagnosis": {
+        "icd10Code": "I25.1"
+      },
+      "treatmentDate": "2025-10-31",
+      "amountPence": 2318142
+    },
+    {
+      "claimId": "MBH00000872",
+      "patient": {
+        "memberId": "MC100947",
+        "surname": "Burns",
+        "dateOfBirth": "1967-08-24"
+      },
+      "authorisationRef": "PA0002786",
+      "procedure": {
+        "opcsCode": "U21.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M48.0"
+      },
+      "treatmentDate": "2025-11-01",
+      "amountPence": 43126
+    },
+    {
+      "claimId": "MBH00000873",
+      "patient": {
+        "memberId": "MC101163",
+        "surname": "Russell",
+        "dateOfBirth": "1967-10-10"
+      },
+      "authorisationRef": "PA0002661",
+      "procedure": {
+        "opcsCode": "H22.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K63.5"
+      },
+      "treatmentDate": "2025-11-01",
+      "amountPence": 115189
+    },
+    {
+      "claimId": "MBH00000874",
+      "patient": {
+        "memberId": "MC101433",
+        "surname": "Carpenter",
+        "dateOfBirth": "1947-11-04"
+      },
+      "authorisationRef": "PA0002664",
+      "procedure": {
+        "opcsCode": "U21.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M23.2"
+      },
+      "treatmentDate": "2025-11-01",
+      "amountPence": 73875
+    },
+    {
+      "claimId": "MBH00000875",
+      "patient": {
+        "memberId": "MC100604",
+        "surname": "Thorpe",
+        "dateOfBirth": "1946-07-01"
+      },
+      "authorisationRef": "PA0002774",
+      "procedure": {
+        "opcsCode": "H22.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K63.5"
+      },
+      "treatmentDate": "2025-11-03",
+      "amountPence": 159940
+    },
+    {
+      "claimId": "MBH00000876",
+      "patient": {
+        "memberId": "MC101190",
+        "surname": "Burton",
+        "dateOfBirth": "1987-01-02"
+      },
+      "authorisationRef": "PA0002890",
+      "procedure": {
+        "opcsCode": "M65.3"
+      },
+      "diagnosis": {
+        "icd10Code": "N40"
+      },
+      "treatmentDate": "2025-11-03",
+      "amountPence": 513263
+    },
+    {
+      "claimId": "MBH00000877",
+      "patient": {
+        "memberId": "MC101297",
+        "surname": "Roberts",
+        "dateOfBirth": "1944-01-27"
+      },
+      "authorisationRef": "PA0002706",
+      "procedure": {
+        "opcsCode": "S06.9"
+      },
+      "diagnosis": {
+        "icd10Code": "D22.9"
+      },
+      "treatmentDate": "2025-11-03",
+      "amountPence": 76061
+    },
+    {
+      "claimId": "MBH00000878",
+      "patient": {
+        "memberId": "MC101708",
+        "surname": "Coates",
+        "dateOfBirth": "2003-06-21"
+      },
+      "authorisationRef": "PA0002718",
+      "procedure": {
+        "opcsCode": "S06.9"
+      },
+      "diagnosis": {
+        "icd10Code": "D22.9"
+      },
+      "treatmentDate": "2025-11-03",
+      "amountPence": 76172
+    },
+    {
+      "claimId": "MBH00000879",
+      "patient": {
+        "memberId": "MC100371",
+        "surname": "Day",
+        "dateOfBirth": "1969-11-03"
+      },
+      "authorisationRef": "PA0002724",
+      "procedure": {
+        "opcsCode": "M45.9"
+      },
+      "diagnosis": {
+        "icd10Code": "R31"
+      },
+      "treatmentDate": "2025-11-04",
+      "amountPence": 76310
+    },
+    {
+      "claimId": "MBH00000880",
+      "patient": {
+        "memberId": "MC100750",
+        "surname": "Read",
+        "dateOfBirth": "1976-06-09"
+      },
+      "authorisationRef": "PA0002822",
+      "procedure": {
+        "opcsCode": "W3.71"
+      },
+      "diagnosis": {
+        "icd10Code": "K40.9"
+      },
+      "treatmentDate": "2025-11-04",
+      "amountPence": 339145
+    },
+    {
+      "claimId": "MBH00000952",
+      "patient": {
+        "memberId": "MC100255",
+        "surname": "Anderson",
+        "dateOfBirth": "1967-02-26"
+      },
+      "authorisationRef": "PA0002977",
+      "procedure": {
+        "opcsCode": "E03.6"
+      },
+      "diagnosis": {
+        "icd10Code": "J34.2"
+      },
+      "treatmentDate": "2025-11-30",
+      "amountPence": 322551
+    },
+    {
+      "claimId": "MBH00000881",
+      "patient": {
+        "memberId": "MC100205",
+        "surname": "Hart",
+        "dateOfBirth": "1990-02-09"
+      },
+      "authorisationRef": "PA0002814",
+      "procedure": {
+        "opcsCode": "G45.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K21.9"
+      },
+      "treatmentDate": "2025-11-06",
+      "amountPence": 101453
+    },
+    {
+      "claimId": "MBH00000882",
+      "patient": {
+        "memberId": "MC100899",
+        "surname": "James",
+        "dateOfBirth": "2001-04-13"
+      },
+      "authorisationRef": "PA0002808",
+      "procedure": {
+        "opcsCode": "K63.1"
+      },
+      "diagnosis": {
+        "icd10Code": "R07.4"
+      },
+      "treatmentDate": "2025-11-06",
+      "amountPence": 226095
+    },
+    {
+      "claimId": "MBH00000883",
+      "patient": {
+        "memberId": "MC100946",
+        "surname": "Jones",
+        "dateOfBirth": "1950-05-21"
+      },
+      "authorisationRef": "PA0002919",
+      "procedure": {
+        "opcsCode": "W87.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M23.2"
+      },
+      "treatmentDate": "2025-11-06",
+      "amountPence": 281326
+    },
+    {
+      "claimId": "MBH00000884",
+      "patient": {
+        "memberId": "MC101833",
+        "surname": "Wells",
+        "dateOfBirth": "1973-10-16"
+      },
+      "authorisationRef": "PA0002710",
+      "procedure": {
+        "opcsCode": "V25.2"
+      },
+      "diagnosis": {
+        "icd10Code": "M48.0"
+      },
+      "treatmentDate": "2025-11-06",
+      "amountPence": 1214640
+    },
+    {
+      "claimId": "MBH00000885",
+      "patient": {
+        "memberId": "MC100220",
+        "surname": "Wright",
+        "dateOfBirth": "1968-11-11"
+      },
+      "authorisationRef": "PA0002769",
+      "procedure": {
+        "opcsCode": "E03.6"
+      },
+      "diagnosis": {
+        "icd10Code": "J34.2"
+      },
+      "treatmentDate": "2025-11-07",
+      "amountPence": 325750
+    },
+    {
+      "claimId": "MBH00000886",
+      "patient": {
+        "memberId": "MC100291",
+        "surname": "Williamson",
+        "dateOfBirth": "1965-03-22"
+      },
+      "authorisationRef": "PA0002754",
+      "procedure": {
+        "opcsCode": "F34.1"
+      },
+      "diagnosis": {
+        "icd10Code": "J35.0"
+      },
+      "treatmentDate": "2025-11-07",
+      "amountPence": 259601
+    },
+    {
+      "claimId": "MBH00000887",
+      "patient": {
+        "memberId": "MC100870",
+        "surname": "Williams",
+        "dateOfBirth": "1990-02-12"
+      },
+      "authorisationRef": "PA0002714",
+      "procedure": {
+        "opcsCode": "A65.1"
+      },
+      "diagnosis": {
+        "icd10Code": "G56.0"
+      },
+      "treatmentDate": "2025-11-07",
+      "amountPence": 187665
+    },
+    {
+      "claimId": "MBH00000888",
+      "patient": {
+        "memberId": "MC101217",
+        "surname": "Taylor",
+        "dateOfBirth": "1974-03-05"
+      },
+      "authorisationRef": "PA0002705",
+      "procedure": {
+        "opcsCode": "U21.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M23.2"
+      },
+      "treatmentDate": "2025-11-07",
+      "amountPence": 60270
+    },
+    {
+      "claimId": "MBH00000860",
+      "patient": {
+        "memberId": "MC100915",
+        "surname": "Gill",
+        "dateOfBirth": "1949-09-27"
+      },
+      "authorisationRef": "PA0002533",
+      "procedure": {
+        "opcsCode": "U21.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M54.5"
+      },
+      "treatmentDate": "2025-10-23",
+      "amountPence": 41266
+    },
+    {
+      "claimId": "MBH00000889",
+      "patient": {
+        "memberId": "MC101263",
+        "surname": "Stokes",
+        "dateOfBirth": "2006-08-08"
+      },
+      "authorisationRef": "PA0002847",
+      "procedure": {
+        "opcsCode": "G45.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K21.9"
+      },
+      "treatmentDate": "2025-11-07",
+      "amountPence": 128611
+    },
+    {
+      "claimId": "MBH00000890",
+      "patient": {
+        "memberId": "MC101564",
+        "surname": "Smith",
+        "dateOfBirth": "1950-03-08"
+      },
+      "authorisationRef": "PA0002943",
+      "procedure": {
+        "opcsCode": "M45.9"
+      },
+      "diagnosis": {
+        "icd10Code": "R31"
+      },
+      "treatmentDate": "2025-11-07",
+      "amountPence": 99248
+    },
+    {
+      "claimId": "MBH00000891",
+      "patient": {
+        "memberId": "MC100064",
+        "surname": "Walker",
+        "dateOfBirth": "1960-07-17"
+      },
+      "authorisationRef": "PA0002721",
+      "procedure": {
+        "opcsCode": "H51.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K64.9"
+      },
+      "treatmentDate": "2025-11-08",
+      "amountPence": 275473
+    },
+    {
+      "claimId": "MBH00000892",
+      "patient": {
+        "memberId": "MC100425",
+        "surname": "Heath",
+        "dateOfBirth": "1984-03-07"
+      },
+      "authorisationRef": "PA0002956",
+      "procedure": {
+        "opcsCode": "G45.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K21.9"
+      },
+      "treatmentDate": "2025-11-08",
+      "amountPence": 125713
+    },
+    {
+      "claimId": "MBH00000893",
+      "patient": {
+        "memberId": "MC100951",
+        "surname": "Coleman",
+        "dateOfBirth": "1962-11-25"
+      },
+      "authorisationRef": "PA0002951",
+      "procedure": {
+        "opcsCode": "W82.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M23.2"
+      },
+      "treatmentDate": "2025-11-08",
+      "amountPence": 265235
+    },
+    {
+      "claimId": "MBH00000894",
+      "patient": {
+        "memberId": "MC100196",
+        "surname": "Faulkner",
+        "dateOfBirth": "1986-10-10"
+      },
+      "authorisationRef": "PA0002618",
+      "procedure": {
+        "opcsCode": "G45.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K21.9"
+      },
+      "treatmentDate": "2025-11-09",
+      "amountPence": 97703
+    },
+    {
+      "claimId": "MBH00000895",
+      "patient": {
+        "memberId": "MC100333",
+        "surname": "White",
+        "dateOfBirth": "1946-08-17"
+      },
+      "authorisationRef": "PA0002914",
+      "procedure": {
+        "opcsCode": "W38.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M16.1"
+      },
+      "treatmentDate": "2025-11-09",
+      "amountPence": 1058708
+    },
+    {
+      "claimId": "MBH00000896",
+      "patient": {
+        "memberId": "MC100438",
+        "surname": "Nolan",
+        "dateOfBirth": "1987-06-23"
+      },
+      "authorisationRef": "PA0002773",
+      "procedure": {
+        "opcsCode": "H01.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K35.8"
+      },
+      "treatmentDate": "2025-11-09",
+      "amountPence": 528477
+    },
+    {
+      "claimId": "MBH00000897",
+      "patient": {
+        "memberId": "MC101689",
+        "surname": "Hughes",
+        "dateOfBirth": "1961-12-12"
+      },
+      "authorisationRef": "PA0002762",
+      "procedure": {
+        "opcsCode": "W40.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M17.1"
+      },
+      "treatmentDate": "2025-11-09",
+      "amountPence": 1507629
+    },
+    {
+      "claimId": "MBH00000898",
+      "patient": {
+        "memberId": "MC101904",
+        "surname": "Robinson",
+        "dateOfBirth": "1951-01-03"
+      },
+      "authorisationRef": "PA0002870",
+      "procedure": {
+        "opcsCode": "H22.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K63.5"
+      },
+      "treatmentDate": "2025-11-09",
+      "amountPence": 125594
+    },
+    {
+      "claimId": "MBH00000899",
+      "patient": {
+        "memberId": "MC101907",
+        "surname": "King",
+        "dateOfBirth": "1964-02-29"
+      },
+      "authorisationRef": "PA0002719",
+      "procedure": {
+        "opcsCode": "S06.9"
+      },
+      "diagnosis": {
+        "icd10Code": "D22.9"
+      },
+      "treatmentDate": "2025-11-09",
+      "amountPence": 76746
+    },
+    {
+      "claimId": "MBH00000900",
+      "patient": {
+        "memberId": "MC100271",
+        "surname": "Bradley",
+        "dateOfBirth": "1967-08-21"
+      },
+      "authorisationRef": "PA0002904",
+      "procedure": {
+        "opcsCode": "M45.9"
+      },
+      "diagnosis": {
+        "icd10Code": "R31"
+      },
+      "treatmentDate": "2025-11-10",
+      "amountPence": 109757
+    },
+    {
+      "claimId": "MBH00000901",
+      "patient": {
+        "memberId": "MC101122",
+        "surname": "Dunn",
+        "dateOfBirth": "1945-11-11"
+      },
+      "authorisationRef": "PA0002971",
+      "procedure": {
+        "opcsCode": "G45.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K21.9"
+      },
+      "treatmentDate": "2025-11-10",
+      "amountPence": 83023
+    },
+    {
+      "claimId": "MBH00000902",
+      "patient": {
+        "memberId": "MC101221",
+        "surname": "Iqbal",
+        "dateOfBirth": "1978-02-21"
+      },
+      "authorisationRef": "PA0002795",
+      "procedure": {
+        "opcsCode": "D15.1"
+      },
+      "diagnosis": {
+        "icd10Code": "H65.3"
+      },
+      "treatmentDate": "2025-11-10",
+      "amountPence": 145814
+    },
+    {
+      "claimId": "MBH00000903",
+      "patient": {
+        "memberId": "MC101473",
+        "surname": "Brookes",
+        "dateOfBirth": "1959-05-21"
+      },
+      "authorisationRef": "PA0002731",
+      "procedure": {
+        "opcsCode": "A65.1"
+      },
+      "diagnosis": {
+        "icd10Code": "G56.0"
+      },
+      "treatmentDate": "2025-11-11",
+      "amountPence": 151427
+    },
+    {
+      "claimId": "MBH00000904",
+      "patient": {
+        "memberId": "MC100373",
+        "surname": "Jones",
+        "dateOfBirth": "1983-09-16"
+      },
+      "authorisationRef": "PA0002840",
+      "procedure": {
+        "opcsCode": "W82.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M23.2"
+      },
+      "treatmentDate": "2025-11-12",
+      "amountPence": 250024
+    },
+    {
+      "claimId": "MBH00000905",
+      "patient": {
+        "memberId": "MC101733",
+        "surname": "Robinson",
+        "dateOfBirth": "2002-10-04"
+      },
+      "authorisationRef": "PA0002796",
+      "procedure": {
+        "opcsCode": "C71.2"
+      },
+      "diagnosis": {
+        "icd10Code": "H25.9"
+      },
+      "treatmentDate": "2025-11-12",
+      "amountPence": 299484
+    },
+    {
+      "claimId": "MBH00000906",
+      "patient": {
+        "memberId": "MC100383",
+        "surname": "Watson",
+        "dateOfBirth": "1975-08-21"
+      },
+      "authorisationRef": "PA0002755",
+      "procedure": {
+        "opcsCode": "S06.9"
+      },
+      "diagnosis": {
+        "icd10Code": "D22.9"
+      },
+      "treatmentDate": "2025-11-13",
+      "amountPence": 48128
+    },
+    {
+      "claimId": "MBH00000907",
+      "patient": {
+        "memberId": "MC100802",
+        "surname": "Morgan",
+        "dateOfBirth": "1975-05-01"
+      },
+      "authorisationRef": "PA0002745",
+      "procedure": {
+        "opcsCode": "H22.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K63.5"
+      },
+      "treatmentDate": "2025-11-13",
+      "amountPence": 167063
+    },
+    {
+      "claimId": "MBH00000908",
+      "patient": {
+        "memberId": "MC100921",
+        "surname": "Hutchinson",
+        "dateOfBirth": "1944-11-07"
+      },
+      "authorisationRef": "PA0002758",
+      "procedure": {
+        "opcsCode": "U21.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M48.0"
+      },
+      "treatmentDate": "2025-11-13",
+      "amountPence": 67198
+    },
+    {
+      "claimId": "MBH00000909",
+      "patient": {
+        "memberId": "MC101892",
+        "surname": "Marsh",
+        "dateOfBirth": "1961-09-04"
+      },
+      "authorisationRef": "PA0002789",
+      "procedure": {
+        "opcsCode": "T20.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K40.9"
+      },
+      "treatmentDate": "2025-11-13",
+      "amountPence": 358473
+    },
+    {
+      "claimId": "MBH00000910",
+      "patient": {
+        "memberId": "MC100629",
+        "surname": "Johnson",
+        "dateOfBirth": "1941-02-12"
+      },
+      "authorisationRef": "PA0002979",
+      "procedure": {
+        "opcsCode": "J18.3"
+      },
+      "diagnosis": {
+        "icd10Code": "K80.2"
+      },
+      "treatmentDate": "2025-11-14",
+      "amountPence": 537184
+    },
+    {
+      "claimId": "MBH00000911",
+      "patient": {
+        "memberId": "MC101104",
+        "surname": "Townsend",
+        "dateOfBirth": "1997-11-27"
+      },
+      "authorisationRef": "PA0002854",
+      "procedure": {
+        "opcsCode": "M45.9"
+      },
+      "diagnosis": {
+        "icd10Code": "R31"
+      },
+      "treatmentDate": "2025-11-14",
+      "amountPence": 143062
+    },
+    {
+      "claimId": "MBH00000912",
+      "patient": {
+        "memberId": "MC100585",
+        "surname": "Jenkins",
+        "dateOfBirth": "1949-11-28"
+      },
+      "authorisationRef": "PA0002873",
+      "procedure": {
+        "opcsCode": "W82.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M23.2"
+      },
+      "treatmentDate": "2025-11-15",
+      "amountPence": 364308
+    },
+    {
+      "claimId": "MBH00000913",
+      "patient": {
+        "memberId": "MC100644",
+        "surname": "Wood",
+        "dateOfBirth": "1973-11-03"
+      },
+      "authorisationRef": "PA0002783",
+      "procedure": {
+        "opcsCode": "M65.3"
+      },
+      "diagnosis": {
+        "icd10Code": "N40"
+      },
+      "treatmentDate": "2025-11-15",
+      "amountPence": 633497
+    },
+    {
+      "claimId": "MBH00000914",
+      "patient": {
+        "memberId": "MC100815",
+        "surname": "Mills",
+        "dateOfBirth": "1974-09-17"
+      },
+      "authorisationRef": "PA0002842",
+      "procedure": {
+        "opcsCode": "T20.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K40.9"
+      },
+      "treatmentDate": "2025-11-15",
+      "amountPence": 324068
+    },
+    {
+      "claimId": "MBH00000915",
+      "patient": {
+        "memberId": "MC101237",
+        "surname": "Stone",
+        "dateOfBirth": "1957-07-19"
+      },
+      "authorisationRef": "PA0002953",
+      "procedure": {
+        "opcsCode": "K63.1"
+      },
+      "diagnosis": {
+        "icd10Code": "R07.4"
+      },
+      "treatmentDate": "2025-11-15",
+      "amountPence": 191860
+    },
+    {
+      "claimId": "MBH00000916",
+      "patient": {
+        "memberId": "MC101930",
+        "surname": "Harrison",
+        "dateOfBirth": "1947-04-05"
+      },
+      "authorisationRef": "PA0002924",
+      "procedure": {
+        "opcsCode": "K63.1"
+      },
+      "diagnosis": {
+        "icd10Code": "I20.0"
+      },
+      "treatmentDate": "2025-11-15",
+      "amountPence": 268159
+    },
+    {
+      "claimId": "MBH00000917",
+      "patient": {
+        "memberId": "MC100957",
+        "surname": "Myers",
+        "dateOfBirth": "2000-12-08"
+      },
+      "authorisationRef": "PA0002832",
+      "procedure": {
+        "opcsCode": "W82.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M23.2"
+      },
+      "treatmentDate": "2025-11-16",
+      "amountPence": 252928
+    },
+    {
+      "claimId": "MBH00000918",
+      "patient": {
+        "memberId": "MC101128",
+        "surname": "Pearson",
+        "dateOfBirth": "1950-09-17"
+      },
+      "authorisationRef": "PA0002809",
+      "procedure": {
+        "opcsCode": "J18.3"
+      },
+      "diagnosis": {
+        "icd10Code": "K80.2"
+      },
+      "treatmentDate": "2025-11-16",
+      "amountPence": 746475
+    },
+    {
+      "claimId": "MBH00000919",
+      "patient": {
+        "memberId": "MC100492",
+        "surname": "Smith",
+        "dateOfBirth": "1967-03-01"
+      },
+      "authorisationRef": "PA0002793",
+      "procedure": {
+        "opcsCode": "U21.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M48.0"
+      },
+      "treatmentDate": "2025-11-17",
+      "amountPence": 63506
+    },
+    {
+      "claimId": "MBH00000920",
+      "patient": {
+        "memberId": "MC101079",
+        "surname": "Davison",
+        "dateOfBirth": "1952-10-11"
+      },
+      "authorisationRef": "PA0002827",
+      "procedure": {
+        "opcsCode": "S06.9"
+      },
+      "diagnosis": {
+        "icd10Code": "D22.9"
+      },
+      "treatmentDate": "2025-11-17",
+      "amountPence": 67713
+    },
+    {
+      "claimId": "MBH00000921",
+      "patient": {
+        "memberId": "MC100108",
+        "surname": "Wood",
+        "dateOfBirth": "1971-06-30"
+      },
+      "authorisationRef": "PA0002831",
+      "procedure": {
+        "opcsCode": "L85.1"
+      },
+      "diagnosis": {
+        "icd10Code": "I83.9"
+      },
+      "treatmentDate": "2025-11-18",
+      "amountPence": 381195
+    },
+    {
+      "claimId": "MBH00000922",
+      "patient": {
+        "memberId": "MC100261",
+        "surname": "Wong",
+        "dateOfBirth": "1998-06-14"
+      },
+      "authorisationRef": "PA0002804",
+      "procedure": {
+        "opcsCode": "L85.1"
+      },
+      "diagnosis": {
+        "icd10Code": "I83.9"
+      },
+      "treatmentDate": "2025-11-19",
+      "amountPence": 261531
+    },
+    {
+      "claimId": "MBH00000923",
+      "patient": {
+        "memberId": "MC101540",
+        "surname": "Harrison",
+        "dateOfBirth": "1961-05-30"
+      },
+      "authorisationRef": "PA0003004",
+      "procedure": {
+        "opcsCode": "D15.1"
+      },
+      "diagnosis": {
+        "icd10Code": "H65.3"
+      },
+      "treatmentDate": "2025-11-19",
+      "amountPence": 236158
+    },
+    {
+      "claimId": "MBH00000924",
+      "patient": {
+        "memberId": "MC100362",
+        "surname": "Bell",
+        "dateOfBirth": "1964-03-07"
+      },
+      "authorisationRef": "PA0002872",
+      "procedure": {
+        "opcsCode": "U21.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M48.0"
+      },
+      "treatmentDate": "2025-11-20",
+      "amountPence": 50084
+    },
+    {
+      "claimId": "MBH00000925",
+      "patient": {
+        "memberId": "MC100915",
+        "surname": "Gill",
+        "dateOfBirth": "1949-09-27"
+      },
+      "authorisationRef": "PA0002876",
+      "procedure": {
+        "opcsCode": "M65.3"
+      },
+      "diagnosis": {
+        "icd10Code": "N40"
+      },
+      "treatmentDate": "2025-11-20",
+      "amountPence": 543313
+    },
+    {
+      "claimId": "MBH00000926",
+      "patient": {
+        "memberId": "MC101198",
+        "surname": "Sullivan",
+        "dateOfBirth": "1958-02-22"
+      },
+      "authorisationRef": "PA0002972",
+      "procedure": {
+        "opcsCode": "S06.9"
+      },
+      "diagnosis": {
+        "icd10Code": "D22.9"
+      },
+      "treatmentDate": "2025-11-20",
+      "amountPence": 59397
+    },
+    {
+      "claimId": "MBH00000927",
+      "patient": {
+        "memberId": "MC101725",
+        "surname": "Cook",
+        "dateOfBirth": "1951-06-05"
+      },
+      "authorisationRef": "PA0002955",
+      "procedure": {
+        "opcsCode": "G45.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K21.9"
+      },
+      "treatmentDate": "2025-11-21",
+      "amountPence": 126906
+    },
+    {
+      "claimId": "MBH00000928",
+      "patient": {
+        "memberId": "MC100861",
+        "surname": "Bailey",
+        "dateOfBirth": "1976-05-28"
+      },
+      "authorisationRef": "PA0003077",
+      "procedure": {
+        "opcsCode": "H22.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K63.5"
+      },
+      "treatmentDate": "2025-11-22",
+      "amountPence": 99359
+    },
+    {
+      "claimId": "MBH00000929",
+      "patient": {
+        "memberId": "MC101930",
+        "surname": "Harrison",
+        "dateOfBirth": "1947-04-05"
+      },
+      "authorisationRef": "PA0003065",
+      "procedure": {
+        "opcsCode": "H22.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K63.5"
+      },
+      "treatmentDate": "2025-11-22",
+      "amountPence": 117925
+    },
+    {
+      "claimId": "MBH00000930",
+      "patient": {
+        "memberId": "MC100613",
+        "surname": "Stephens",
+        "dateOfBirth": "1957-05-12"
+      },
+      "authorisationRef": "PA0002905",
+      "procedure": {
+        "opcsCode": "U21.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M54.5"
+      },
+      "treatmentDate": "2025-11-23",
+      "amountPence": 71976
+    },
+    {
+      "claimId": "MBH00000931",
+      "patient": {
+        "memberId": "MC101495",
+        "surname": "Williams",
+        "dateOfBirth": "1949-03-03"
+      },
+      "authorisationRef": "PA0003070",
+      "procedure": {
+        "opcsCode": "G45.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K21.9"
+      },
+      "treatmentDate": "2025-11-23",
+      "amountPence": 93130
+    },
+    {
+      "claimId": "MBH00000932",
+      "patient": {
+        "memberId": "MC101285",
+        "surname": "George",
+        "dateOfBirth": "2000-08-05"
+      },
+      "authorisationRef": "PA0002879",
+      "procedure": {
+        "opcsCode": "D15.1"
+      },
+      "diagnosis": {
+        "icd10Code": "H65.3"
+      },
+      "treatmentDate": "2025-11-24",
+      "amountPence": 215437
+    },
+    {
+      "claimId": "MBH00000933",
+      "patient": {
+        "memberId": "MC101841",
+        "surname": "Hayward",
+        "dateOfBirth": "1959-06-09"
+      },
+      "authorisationRef": "PA0002883",
+      "procedure": {
+        "opcsCode": "A65.1"
+      },
+      "diagnosis": {
+        "icd10Code": "G56.0"
+      },
+      "treatmentDate": "2025-11-24",
+      "amountPence": 151644
+    },
+    {
+      "claimId": "MBH00000934",
+      "patient": {
+        "memberId": "MC100182",
+        "surname": "Naylor",
+        "dateOfBirth": "1958-07-09"
+      },
+      "authorisationRef": "PA0002967",
+      "procedure": {
+        "opcsCode": "W41.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M17.1"
+      },
+      "treatmentDate": "2025-11-25",
+      "amountPence": 1331536
+    },
+    {
+      "claimId": "MBH00000935",
+      "patient": {
+        "memberId": "MC100483",
+        "surname": "French",
+        "dateOfBirth": "1970-10-15"
+      },
+      "authorisationRef": "PA0003104",
+      "procedure": {
+        "opcsCode": "G45.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K21.9"
+      },
+      "treatmentDate": "2025-11-26",
+      "amountPence": 118513
+    },
+    {
+      "claimId": "MBH00000936",
+      "patient": {
+        "memberId": "MC101535",
+        "surname": "Jenkins",
+        "dateOfBirth": "1969-07-03"
+      },
+      "authorisationRef": "PA0003038",
+      "procedure": {
+        "opcsCode": "S06.9"
+      },
+      "diagnosis": {
+        "icd10Code": "D22.9"
+      },
+      "treatmentDate": "2025-11-26",
+      "amountPence": 78245
+    },
+    {
+      "claimId": "MBH00000937",
+      "patient": {
+        "memberId": "MC100021",
+        "surname": "Wilson",
+        "dateOfBirth": "2004-02-12"
+      },
+      "authorisationRef": "PA0002902",
+      "procedure": {
+        "opcsCode": "W82.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M23.2"
+      },
+      "treatmentDate": "2025-11-27",
+      "amountPence": 294821
+    },
+    {
+      "claimId": "MBH00000938",
+      "patient": {
+        "memberId": "MC100733",
+        "surname": "Stewart",
+        "dateOfBirth": "1962-03-20"
+      },
+      "authorisationRef": "PA0003088",
+      "procedure": {
+        "opcsCode": "D15.1"
+      },
+      "diagnosis": {
+        "icd10Code": "H65.3"
+      },
+      "treatmentDate": "2025-11-27",
+      "amountPence": 207823
+    },
+    {
+      "claimId": "MBH00000939",
+      "patient": {
+        "memberId": "MC101311",
+        "surname": "Slater",
+        "dateOfBirth": "1967-08-05"
+      },
+      "authorisationRef": "PA0002933",
+      "procedure": {
+        "opcsCode": "K75.1"
+      },
+      "diagnosis": {
+        "icd10Code": "I25.1"
+      },
+      "treatmentDate": "2025-11-27",
+      "amountPence": 1066525
+    },
+    {
+      "claimId": "MBH00000940",
+      "patient": {
+        "memberId": "MC101379",
+        "surname": "Thomas",
+        "dateOfBirth": "1943-11-06"
+      },
+      "authorisationRef": "PA0003002",
+      "procedure": {
+        "opcsCode": "T20.2"
+      },
+      "diagnosis": {
+        "icd10Code": "K40.9"
+      },
+      "treatmentDate": "2025-11-27",
+      "amountPence": 261841
+    },
+    {
+      "claimId": "MBH00000941",
+      "patient": {
+        "memberId": "MC101645",
+        "surname": "Arnold",
+        "dateOfBirth": "1990-06-25"
+      },
+      "authorisationRef": "PA0003006",
+      "procedure": {
+        "opcsCode": "W37.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M16.1"
+      },
+      "treatmentDate": "2025-11-27",
+      "amountPence": 1234978
+    },
+    {
+      "claimId": "MBH00000942",
+      "patient": {
+        "memberId": "MC100326",
+        "surname": "Cameron",
+        "dateOfBirth": "1953-08-28"
+      },
+      "authorisationRef": "PA0003016",
+      "procedure": {
+        "opcsCode": "G45.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K21.9"
+      },
+      "treatmentDate": "2025-11-28",
+      "amountPence": 121915
+    },
+    {
+      "claimId": "MBH00000943",
+      "patient": {
+        "memberId": "MC100717",
+        "surname": "Edwards",
+        "dateOfBirth": "1979-12-05"
+      },
+      "authorisationRef": "PA0002960",
+      "procedure": {
+        "opcsCode": "W41.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M17.1"
+      },
+      "treatmentDate": "2025-11-28",
+      "amountPence": 1329880
+    },
+    {
+      "claimId": "MBH00000944",
+      "patient": {
+        "memberId": "MC100931",
+        "surname": "Kent",
+        "dateOfBirth": "1958-09-02"
+      },
+      "authorisationRef": "PA0002888",
+      "procedure": {
+        "opcsCode": "F34.1"
+      },
+      "diagnosis": {
+        "icd10Code": "J35.0"
+      },
+      "treatmentDate": "2025-11-28",
+      "amountPence": 316044
+    },
+    {
+      "claimId": "MBH00000945",
+      "patient": {
+        "memberId": "MC101430",
+        "surname": "Davies",
+        "dateOfBirth": "1975-03-13"
+      },
+      "authorisationRef": "PA0003055",
+      "procedure": {
+        "opcsCode": "H01.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K35.8"
+      },
+      "treatmentDate": "2025-11-28",
+      "amountPence": 489049
+    },
+    {
+      "claimId": "MBH00000946",
+      "patient": {
+        "memberId": "MC101501",
+        "surname": "Joyce",
+        "dateOfBirth": "1956-03-17"
+      },
+      "authorisationRef": "PA0003118",
+      "procedure": {
+        "opcsCode": "T20.2"
+      },
+      "diagnosis": {
+        "icd10Code": "K40.9"
+      },
+      "treatmentDate": "2025-11-28",
+      "amountPence": 234667
+    },
+    {
+      "claimId": "MBH00000947",
+      "patient": {
+        "memberId": "MC100341",
+        "surname": "Hartley",
+        "dateOfBirth": "1950-12-29"
+      },
+      "authorisationRef": "PA0002999",
+      "procedure": {
+        "opcsCode": "F34.1"
+      },
+      "diagnosis": {
+        "icd10Code": "J35.0"
+      },
+      "treatmentDate": "2025-11-29",
+      "amountPence": 286049
+    },
+    {
+      "claimId": "MBH00000948",
+      "patient": {
+        "memberId": "MC100364",
+        "surname": "Richardson",
+        "dateOfBirth": "1950-01-25"
+      },
+      "authorisationRef": "PA0003083",
+      "procedure": {
+        "opcsCode": "H01.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K35.8"
+      },
+      "treatmentDate": "2025-11-29",
+      "amountPence": 504282
+    },
+    {
+      "claimId": "MBH00000949",
+      "patient": {
+        "memberId": "MC100853",
+        "surname": "Davey",
+        "dateOfBirth": "1972-12-25"
+      },
+      "authorisationRef": "PA0002896",
+      "procedure": {
+        "opcsCode": "E03.6"
+      },
+      "diagnosis": {
+        "icd10Code": "J34.2"
+      },
+      "treatmentDate": "2025-11-29",
+      "amountPence": 422826
+    },
+    {
+      "claimId": "MBH00000950",
+      "patient": {
+        "memberId": "MC101588",
+        "surname": "Hicks",
+        "dateOfBirth": "2000-08-14"
+      },
+      "authorisationRef": "PA0003005",
+      "procedure": {
+        "opcsCode": "M45.9"
+      },
+      "diagnosis": {
+        "icd10Code": "R31"
+      },
+      "treatmentDate": "2025-11-29",
+      "amountPence": 114579
+    },
+    {
+      "claimId": "MBH00000951",
+      "patient": {
+        "memberId": "MC100084",
+        "surname": "Williams",
+        "dateOfBirth": "1957-02-10"
+      },
+      "authorisationRef": "PA0003072",
+      "procedure": {
+        "opcsCode": "G45.1"
+      },
+      "diagnosis": {
+        "icd10Code": "K21.9"
+      },
+      "treatmentDate": "2025-11-30",
+      "amountPence": 89550
+    },
+    {
+      "claimId": "MBH00000952",
+      "patient": {
+        "memberId": "MC100255",
+        "surname": "Anderson",
+        "dateOfBirth": "1967-02-26"
+      },
+      "authorisationRef": "PA0002977",
+      "procedure": {
+        "opcsCode": "E03.6"
+      },
+      "diagnosis": {
+        "icd10Code": "J34.2"
+      },
+      "treatmentDate": "2025-11-30",
+      "amountPence": 322551
+    },
+    {
+      "claimId": "MBH00000953",
+      "patient": {
+        "memberId": "MC100646",
+        "surname": "Black",
+        "dateOfBirth": "1999-02-12"
+      },
+      "authorisationRef": "PA0003105",
+      "procedure": {
+        "opcsCode": "T52.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M72.0"
+      },
+      "treatmentDate": "2025-11-30",
+      "amountPence": 305247
+    },
+    {
+      "claimId": "MBH00000954",
+      "patient": {
+        "memberId": "MC101185",
+        "surname": "Goddard",
+        "dateOfBirth": "1986-01-21"
+      },
+      "authorisationRef": "PA0003021",
+      "procedure": {
+        "opcsCode": "W82.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M23.2"
+      },
+      "treatmentDate": "2025-11-30",
+      "amountPence": 248455
+    },
+    {
+      "claimId": "MBH00000955",
+      "patient": {
+        "memberId": "MC101194",
+        "surname": "Wood",
+        "dateOfBirth": "1970-11-29"
+      },
+      "authorisationRef": "PA0002986",
+      "procedure": {
+        "opcsCode": "C71.2"
+      },
+      "diagnosis": {
+        "icd10Code": "H25.9"
+      },
+      "treatmentDate": "2025-11-30",
+      "amountPence": 310581
+    },
+    {
+      "claimId": "MBH00000956",
+      "patient": {
+        "memberId": "MC101378",
+        "surname": "Walker",
+        "dateOfBirth": "1948-12-02"
+      },
+      "authorisationRef": "PA0003098",
+      "procedure": {
+        "opcsCode": "U21.1"
+      },
+      "diagnosis": {
+        "icd10Code": "M54.5"
+      },
+      "treatmentDate": "2025-11-30",
+      "amountPence": 40039
+    }
+  ]
+}

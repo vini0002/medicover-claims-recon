@@ -1,0 +1,2 @@
+# Faker output changes between releases, so pin it to keep the data reproducible.
+faker==40.69.0
