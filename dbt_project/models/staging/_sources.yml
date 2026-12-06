@@ -1,0 +1,48 @@
+version: 2
+
+sources:
+  - name: medicover_core
+    description: MediCover's own systems. Loaded from data/raw/*.csv (stage folder core/).
+    database: RAW
+    schema: MEDICOVER_CORE
+    config:
+      loaded_at_field: _loaded_at
+      freshness:
+        warn_after: {count: 35, period: day}
+        error_after: {count: 45, period: day}
+    tables:
+      - name: members
+      - name: policies
+      - name: providers
+      - name: pre_authorisations
+      - name: payments_ledger
+      - name: ref_procedure_codes
+        description: 30 OPCS-4 style procedure codes. Reference data, so no freshness check.
+        config:
+          freshness: null
+      - name: ref_diagnosis_codes
+        description: ICD-10 diagnosis codes. Reference data, so no freshness check.
+        config:
+          freshness: null
+
+  - name: partner_bordereaux
+    description: Monthly claims files sent by partner hospital groups.
+    database: RAW
+    schema: PARTNER_BORDEREAUX
+    config:
+      loaded_at_field: _loaded_at
+      freshness:
+        # Files arrive monthly. Warn if a month is missed.
+        warn_after: {count: 35, period: day}
+        error_after: {count: 45, period: day}
+    tables:
+      - name: bordereau_manifest
+        description: Landing log. One row per file, with the date it was received.
+      - name: hospital_a_claims
+        description: CSV. Dates dd/mm/yyyy. Amounts in pounds.
+      - name: hospital_b_claims
+        description: >
+          JSON. One VARIANT row per monthly file; the claim lines are in
+          raw_json:claims. ISO dates. Amounts in pence.
+      - name: hospital_c_claims
+        description: CSV. Own column names, extra spaces, mixed-case codes.

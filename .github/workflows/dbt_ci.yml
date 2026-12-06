@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  # Rebuilds the synthetic data and proves injected_errors.csv still matches it.
+  # Needs no secrets, so it runs from day one.
+  data-generator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install generator dependencies
+        run: pip install -r data_generator/requirements.txt
+
+      - name: Generate data
+        run: python data_generator/generate.py
+
+      - name: Check the answer key matches the data
+        run: python data_generator/verify.py
+
+      - name: Committed data is up to date
+        run: git diff --exit-code -- data/
+
+  dbt-build:
+    runs-on: ubuntu-latest
+    needs: data-generator
+    # Skipped until the Snowflake CI user and secrets exist (Step 6).
+    if: github.event_name == 'pull_request' && vars.SNOWFLAKE_CI_ENABLED == 'true'
+    defaults:
+      run:
+        working-directory: dbt_project
+
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+      DBT_CI_SCHEMA: DBT_CI_PR_${{ github.event.number }}
+      DBT_PROFILES_DIR: .
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dbt
+        run: pip install dbt-snowflake
+
+      - name: Set up profile
+        run: cp profiles.yml.example profiles.yml
+
+      - name: Install packages
+        run: dbt deps
+
+      - name: Check sources are fresh
+        run: dbt source freshness --target ci
+        continue-on-error: true
+
+      - name: Build and test
+        run: dbt build --target ci
+
+      # Step 6 upgrade: slim CI (only changed models, using the prod manifest)
+      # and a job that drops the PR schema after merge.

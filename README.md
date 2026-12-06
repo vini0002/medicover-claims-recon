@@ -1,36 +1,41 @@
-# MediCover UK: claims reconciliation with dbt
+# MediCover UK: claims reconciliation (dbt + Snowflake)
 
-MediCover UK is a fictional private health insurer. Each month, three partner
+MediCover UK is a fictional private health insurer. Every month, three partner
 hospital groups send a claims file (a *bordereau*), each in its own format.
 Before finance pays anything, every claim is checked against MediCover's own
 records (members, policies, pre-authorisations and the payments ledger), and
 anything that fails goes into an exceptions report.
 
-This project builds that reconciliation with **dbt Core**, using synthetic data
-with known, logged errors, so the tests can be shown to catch every one of them.
-
-## Warehouses
-
-The same dbt project runs on two targets, chosen with `--target`:
-
-| Target | Use | Notes |
-|---|---|---|
-| `dev` (DuckDB) | Local development and CI | Free, no account needed, reads `data/raw` directly |
-| `snowflake` | Cloud warehouse | Raw files loaded into a `RAW` schema; credentials from environment variables, never committed |
-
-Models stick to SQL that works on both, and the few differences (JSON
-flattening, date parsing) go through dbt macros with adapter dispatch.
+The pipeline runs on **dbt Core and Snowflake**, using synthetic data with
+known, logged errors, so the tests can be shown to catch every one of them.
 
 ## Status
 
 | Step | What | Status |
 |---|---|---|
 | 1 | Design and fake data: generator with injected errors, data dictionary | Done |
-| 2 | dbt setup and staging: load and standardise the three hospital formats | |
-| 3 | Intermediate models: combine, de-duplicate, match to pre-auths and payments | |
-| 4 | Tests and data quality: generic, singular and dbt-expectations tests, warn/error levels, stored failures | |
-| 5 | Marts: claims fact, member and provider dims, SCD2 policy snapshot, incremental loads, exceptions mart | |
-| 6 | CI/CD, docs and dashboard: GitHub Actions, dbt docs site, exposure, Power BI report | |
+| 2 | Snowflake setup, sources and staging for the three hospital formats and core tables | In progress: setup scripts and Hospital A done |
+| 3 | Intermediate: union, de-duplicate, match to pre-auths and payments | |
+| 4 | Tests: prove every row in `injected_errors.csv` is caught | |
+| 5 | Marts: claims fact, member and provider dims, SCD2 policy snapshot, incremental monthly load, exceptions mart | |
+| 6 | CI/CD, dbt docs, exposure to Power BI, final README | |
+
+## Architecture
+
+```
+Python generator -> data/raw/*.csv, data/raw/bordereaux/**/*.csv|json
+      |
+      v  PUT + COPY INTO
+Snowflake RAW (all VARCHAR, plus file name and load time)
+      |
+      v  dbt
+ANALYTICS.STAGING        cleaned, typed, renamed (views)
+ANALYTICS.INTERMEDIATE   unioned claims, de-duplicated, matched
+ANALYTICS.MARTS          fct_claims, dims, mart_reconciliation_exceptions
+      |
+      v
+Power BI / Fabric (REPORTER role)
+```
 
 ## Repository layout
 
@@ -43,11 +48,13 @@ medicover-claims-recon/
     generate.py          builds the data set and the answer key
     verify.py            re-detects every injected error from the raw files
   data/
-    raw/                 generated source files (what dbt will read)
+    raw/                 generated source files (what Snowflake loads)
     injected_errors.csv  answer key: every deliberately broken claim line
-  dbt_project/           dbt project (Step 2 onwards)
+  snowflake/             warehouses, roles, RAW tables, load script
+  dbt_project/           sources, staging models, tests, schema macro
   docs/
     data_dictionary.md   every table and column, plus an ER diagram
+  .github/workflows/     CI: generator check now, dbt build once Snowflake CI is set up
 ```
 
 ## The data
@@ -58,9 +65,9 @@ medicover-claims-recon/
 
 | Hospital | Format | Quirks |
 |---|---|---|
-| A: Ashdown Vale Hospitals | CSV | `dd/mm/yyyy` dates, amounts in pounds |
-| B: Meridian Bay Health | nested JSON | ISO dates, amounts in pence |
-| C: Thornfield Clinics Group | CSV | `claim_ref` instead of `claim_id`, stray spaces, mixed-case codes |
+| A: Ashdown Vale Hospitals (`PRV001`) | CSV | `dd/mm/yyyy` dates, amounts in pounds |
+| B: Meridian Bay Health (`PRV002`) | JSON, one document per month | ISO dates, amounts in pence, claims nested in a `claims` array |
+| C: Thornfield Clinics Group (`PRV003`) | CSV, every field quoted | `claim_ref` instead of `claim_id`, stray spaces, mixed-case codes |
 
 | Injected error | Lines |
 |---|---:|
@@ -78,7 +85,9 @@ Each broken line has exactly one defect, so every row in
 [docs/data_dictionary.md](docs/data_dictionary.md) for every column and the
 rules behind each error.
 
-## Running the generator
+## Setup
+
+### 1. Generate the data
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -88,37 +97,82 @@ python data_generator/generate.py   # writes data/raw and data/injected_errors.c
 python data_generator/verify.py     # proves the answer key matches the data
 ```
 
-The seed is fixed (`SEED = 42` in `config.py`) and Faker is pinned, so two
-runs produce byte-identical files. `generate.py --seed 7 --members 500` makes
-a different data set; it stops with an error if the error rate leaves the
-5-8% band.
-
-`verify.py` reads only the raw files, standardises the three formats with
-plain Python, applies one rule per error type and compares the result with the
-answer key:
+The seed is fixed (`SEED = 42` in `config.py`) and Faker is pinned, so every
+run produces byte-identical files, and the committed `data/` folder matches
+what you generate. `verify.py` reads only the raw files, applies one plain rule
+per error type and compares the result with the answer key:
 
 ```
-error_type                 injected detected
-already_paid                     18       18
-amount_exceeds_preauth           36       36
-duplicate_exact                  30       30
-duplicate_new_ref                24       24
-invalid_procedure_code           27       27
-missing_member_id                24       24
-no_matching_preauth              24       24
-outside_policy_dates             21       21
-
 rows 3,075, injected errors 204, rate 6.63%
 missed 0, false positives 0
 PASS: injected_errors.csv matches the data exactly
 ```
 
-In Step 4 the same proof is rebuilt in dbt: the tests' stored failures are
-joined to `injected_errors.csv` to show every injected error is caught and
-nothing clean is flagged.
+### 2. Snowflake
+
+1. Create a Snowflake trial account (pick AWS, region London `eu-west-2`).
+2. Run `snowflake/01_setup.sql` in a Snowsight worksheet. Replace `<YOUR_USERNAME>` first. Leave the CI user part until Step 6.
+3. Run `snowflake/02_raw_tables.sql`.
+4. Upload and load: follow `snowflake/03_load.sql`. Its last query checks the row counts (A 1,254, B 1,076, C 745).
+
+### 3. dbt
+
+```bash
+pip install dbt-snowflake
+cp dbt_project/profiles.yml.example ~/.dbt/profiles.yml
+export SNOWFLAKE_ACCOUNT=... SNOWFLAKE_USER=...
+cd dbt_project
+dbt deps
+dbt debug
+dbt build --select stg_partner_bordereaux__hospital_a_claims
+```
+
+Targets: `dev` (your own `DBT_<NAME>_*` schemas), `ci` (one schema per pull
+request) and `prod` (clean `STAGING`, `INTERMEDIATE`, `MARTS` names). The
+`generate_schema_name` macro handles the naming.
+
+## Naming
+
+| Layer | Prefix | Example |
+|---|---|---|
+| Staging | `stg_<source>__<table>` | `stg_partner_bordereaux__hospital_a_claims` |
+| Intermediate | `int_<what>` | `int_claims_unioned`, `int_claims_matched` |
+| Marts | `fct_` / `dim_` / `mart_` | `fct_claims`, `dim_member`, `mart_reconciliation_exceptions` |
+
+## Step 2 checklist
+
+Hospital A is done as a worked example. The rest follow the same pattern.
+
+- [x] Snowflake setup, RAW tables and load script
+- [x] `stg_partner_bordereaux__hospital_a_claims` with tests
+- [ ] `stg_partner_bordereaux__hospital_b_claims`: `lateral flatten(input => raw_json:claims)`, read fields like `value:claimId::varchar`, take `bordereauPeriod` and `provider.code` from the file header, parse ISO dates, divide pence by 100
+- [ ] `stg_partner_bordereaux__hospital_c_claims`: rename to the shared column names, trim spaces, upper-case codes
+- [ ] `stg_medicover_core__members`, `__policies`, `__providers`, `__pre_authorisations`, `__payments_ledger`, plus the two reference code tables and `bordereau_manifest`
+- [ ] Tests in a `.yml` file for each, using the severity rule in `_partner_bordereaux__models.yml`
+- [ ] `dbt build` runs clean (warnings are fine, errors are not)
+
+All three hospital staging models must end with **the same columns in the same
+order** (listed in the data dictionary). In Step 3, they get unioned.
+
+## CI
+
+`.github/workflows/dbt_ci.yml` has two jobs:
+
+- **data-generator** runs on every push and pull request. It regenerates the
+  data, runs `verify.py`, and fails if the committed `data/` folder no longer
+  matches the generator.
+- **dbt-build** runs `dbt build` against Snowflake in a per-PR schema. It stays
+  skipped until the CI service user exists and the repository variable
+  `SNOWFLAKE_CI_ENABLED` is set to `true` (Step 6).
 
 ## Design notes
 
+- **RAW stores text only.** Bad dates or amounts would fail a typed load and
+  never reach the exceptions report, so casting happens in staging with `try_`
+  functions, and the raw value is kept alongside.
+- **Severity has a rule.** `error` means the pipeline is broken; `warn` means a
+  hospital sent bad data, which is expected and goes to the exceptions mart.
+  Failed rows are stored either way.
 - **Amounts are integer pence inside the generator**, so no float rounding can
   push a clean claim over its pre-auth by a penny.
 - **The answer key lives outside `data/raw/`**, so it can't be loaded as a
@@ -127,7 +181,7 @@ nothing clean is flagged.
   fixed in staging and are deliberately absent from the answer key.
 - **"Already paid" is decided by dates.** A ledger payment only counts if it
   was made before the bordereau's `received_date` (from
-  `bordereau_manifest.csv`), so a normal settlement of the same claim made
-  after the file arrived is not flagged.
-- **Policies change plan level at renewal for about 10% of members**, which
-  gives the SCD2 snapshot in Step 5 something real to track.
+  `bordereau_manifest.csv`), so a normal settlement made after the file
+  arrived is not flagged.
+- **About 10% of policies change plan level at renewal**, which gives the SCD2
+  snapshot in Step 5 something real to track.

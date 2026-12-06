@@ -1,0 +1,47 @@
+# Copy this to ~/.dbt/profiles.yml (or set DBT_PROFILES_DIR).
+# Never commit the real profiles.yml or any keys.
+#
+# Environment variables to set:
+#   SNOWFLAKE_ACCOUNT      e.g. abc12345.eu-west-2.aws (or orgname-accountname)
+#   SNOWFLAKE_USER         your login (dev) or DBT_CI_USER (ci/prod)
+#   SNOWFLAKE_PRIVATE_KEY  contents of dbt_ci_key.p8 (ci/prod only)
+
+medicover:
+  target: dev
+  outputs:
+
+    # Your own development schema. Opens a browser to sign in.
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      authenticator: externalbrowser
+      role: TRANSFORMER
+      warehouse: TRANSFORM_WH
+      database: ANALYTICS
+      schema: DBT_VINI
+      threads: 4
+
+    # Used by GitHub Actions on every pull request. Each PR gets its own schema.
+    ci:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key: "{{ env_var('SNOWFLAKE_PRIVATE_KEY') }}"
+      role: TRANSFORMER
+      warehouse: TRANSFORM_WH
+      database: ANALYTICS
+      schema: "{{ env_var('DBT_CI_SCHEMA', 'DBT_CI') }}"
+      threads: 4
+
+    # Production. Builds STAGING, INTERMEDIATE, MARTS schemas with clean names.
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key: "{{ env_var('SNOWFLAKE_PRIVATE_KEY') }}"
+      role: TRANSFORMER
+      warehouse: TRANSFORM_WH
+      database: ANALYTICS
+      schema: PROD
+      threads: 4

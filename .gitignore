@@ -1,16 +1,27 @@
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-
 # dbt
 dbt_project/target/
 dbt_project/dbt_packages/
 dbt_project/logs/
-*.duckdb
-*.duckdb.wal
+dbt_project/profiles.yml
+dbt_project/package-lock.yml
+dbt_project/.user.yml
+
+# secrets
+.env
+*.p8
+*.pem
+*.pub
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
 
 # OS / editor
 .DS_Store
 .vscode/
 .idea/
+
+# Generated data in data/ is committed on purpose: it is small (about 2 MB),
+# reproducible from the seed, and lets reviewers read the answer key without
+# running anything. CI checks it still matches the generator.

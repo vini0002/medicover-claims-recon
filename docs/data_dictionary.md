@@ -11,7 +11,7 @@ follow OPCS-4 and ICD-10 formats but are an illustrative seed list.
 
 **Conventions**
 
-- Raw files land in `data/raw/`. Every raw column is read as text first and typed in dbt staging.
+- Raw files land in `data/raw/`, then load into Snowflake `RAW` tables where every column is `varchar` (see `snowflake/02_raw_tables.sql`). Typing happens in dbt staging.
 - Dates in MediCover's own tables are ISO `yyyy-mm-dd`.
 - Money in MediCover's own tables is GBP with two decimals (`decimal(12,2)` once typed).
 - The reconciliation year is calendar 2025. The ledger extract is as at 2025-12-31,
@@ -247,20 +247,28 @@ trailing spaces, and codes in mixed case (`w37.1`, `M16.1 `, `k40.9`).
 
 ### Target: standardised claim line (Step 2 staging output)
 
-| Column | Type | Hospital A | Hospital B | Hospital C |
+All three `stg_partner_bordereaux__hospital_*_claims` models end with these
+columns in this order, so Step 3 can union them. Hospital A's Snowflake RAW
+table snake-cases its headers (`ClaimID` becomes `claim_id`, `MemberNo`
+becomes `member_no`, and so on); B and C keep the names shown above.
+
+| Column | Type | Hospital A (RAW column) | Hospital B (`raw_json:claims` element) | Hospital C (RAW column) |
 |---|---|---|---|---|
-| `provider_id` | varchar | constant `PRV001` | `provider.code` | constant `PRV003` |
-| `source_file` | varchar | file name | file name | file name |
-| `bordereau_period` | varchar(7) | from manifest | `bordereauPeriod` | from manifest |
-| `claim_reference` | varchar | `ClaimID` | `claimId` | `trim(claim_ref)` |
-| `member_id` | varchar | `nullif(MemberNo, '')` | `patient.memberId` | `nullif(trim(member_id), '')` |
-| `patient_surname` | varchar | `upper(PatientSurname)` | `upper(patient.surname)` | `trim(surname)` |
-| `patient_dob` | date | parse `dd/mm/yyyy` | cast | cast |
-| `auth_reference` | varchar | `nullif(PreAuthRef, '')` | `authorisationRef` | `nullif(trim(auth_ref), '')` |
-| `procedure_code` | varchar | `ProcedureCode` | `procedure.opcsCode` | `upper(trim(proc_code))` |
-| `diagnosis_code` | varchar | `DiagnosisCode` | `diagnosis.icd10Code` | `upper(trim(diag_code))` |
-| `treatment_date` | date | parse `dd/mm/yyyy` | cast | cast |
-| `claimed_amount_gbp` | decimal(12,2) | cast | `amountPence / 100` | `cast(trim(amount_gbp))` |
+| `claim_id` | varchar | `trim(claim_id)` | `claimId` | `trim(claim_ref)` |
+| `provider_id` | varchar | constant `PRV001` | file header `provider.code` | constant `PRV003` |
+| `member_id` | varchar | `nullif(trim(member_no), '')` | `patient.memberId` | `nullif(trim(member_id), '')` |
+| `auth_id` | varchar | `nullif(trim(pre_auth_ref), '')` | `authorisationRef` | `nullif(trim(auth_ref), '')` |
+| `patient_surname` | varchar | `upper(trim(patient_surname))` | `upper(patient.surname)` | `upper(trim(surname))` |
+| `patient_dob` | date | parse `DD/MM/YYYY` | cast ISO | cast ISO |
+| `procedure_code` | varchar | `upper(trim(procedure_code))` | `procedure.opcsCode` | `upper(trim(proc_code))` |
+| `diagnosis_code` | varchar | `upper(trim(diagnosis_code))` | `diagnosis.icd10Code` | `upper(trim(diag_code))` |
+| `treatment_date` | date | parse `DD/MM/YYYY` | cast ISO | cast ISO |
+| `claim_amount_gbp` | number(12,2) | `try_to_number(claim_amount)` | `amountPence / 100` | `try_to_number(trim(amount_gbp))` |
+| `treatment_date_raw` | varchar | as sent | as sent | as sent |
+| `claim_amount_raw` | varchar | as sent | as sent (pence) | as sent |
+| `bordereau_period` | varchar(7) | from file name | file header `bordereauPeriod` | from file name |
+| `source_file` | varchar | `_file_name` | `_file_name` | `_file_name` |
+| `loaded_at` | timestamp | `_loaded_at` | `_loaded_at` | `_loaded_at` |
 
 ## Injected errors (the answer key)
 

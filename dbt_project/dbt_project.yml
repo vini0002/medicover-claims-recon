@@ -1,0 +1,45 @@
+name: medicover_claims_recon
+version: "1.0.0"
+config-version: 2
+
+profile: medicover
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+analysis-paths: ["analyses"]
+
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # First month of bordereau data. Used by incremental models later.
+  start_month: "2025-01-01"
+
+models:
+  medicover_claims_recon:
+    +copy_grants: true
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  medicover_claims_recon:
+    +schema: reference
+
+snapshots:
+  medicover_claims_recon:
+    +target_schema: snapshots
+
+data_tests:
+  medicover_claims_recon:
+    # Failed rows are saved to a table so you can query them.
+    +store_failures: true
+    +schema: test_failures
