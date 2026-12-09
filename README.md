@@ -13,9 +13,9 @@ known, logged errors, so the tests can be shown to catch every one of them.
 
 | Step | What | Status |
 |---|---|---|
-| 1 | Design and fake data: generator with injected errors, data dictionary | Models written; first full build on Snowflake pending |
-| 2 | Snowflake setup, sources and staging for the three hospital formats and core tables | Models written; first full build on Snowflake pending |
-| 3 | Intermediate: union, de-duplicate, match to pre-auths and payments | Models written; first build on Snowflake pending |
+| 1 | Design and fake data: generator with injected errors, data dictionary | Done |
+| 2 | Snowflake setup, sources and staging for the three hospital formats and core tables | Done |
+| 3 | Intermediate: union, de-duplicate, match to pre-auths and payments | Done (built on Snowflake) |
 | 4 | Tests: prove every row in `injected_errors.csv` is caught | |
 | 5 | Marts: claims fact, member and provider dims, SCD2 policy snapshot, incremental monthly load, exceptions mart | |
 | 6 | CI/CD, dbt docs, exposure to Power BI, final README | |
@@ -176,7 +176,7 @@ Hospital A was the worked example; the rest follow the same pattern.
 - [x] `stg_partner_bordereaux__hospital_c_claims`: rename to the shared column names, trim spaces, upper-case codes
 - [x] `stg_medicover_core__members`, `__policies`, `__providers`, `__pre_authorisations`, `__payments_ledger`, plus the two reference code tables and `bordereau_manifest`
 - [x] Tests in a `.yml` file for each, using the severity rule in `_partner_bordereaux__models.yml`
-- [ ] `dbt build` runs clean (warnings are fine, errors are not)
+- [x] `dbt build` runs clean (warnings are fine, errors are not)
 
 All three hospital staging models must end with **the same columns in the same
 order** (listed in the data dictionary). In Step 3, they get unioned.
