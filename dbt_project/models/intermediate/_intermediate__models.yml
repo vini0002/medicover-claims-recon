@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: int_claims_unioned
+    description: >
+      All three hospitals' claim lines with the shared columns, plus the date
+      each file was received. One row per claim line received.
+    columns:
+      - name: claim_line_id
+        description: Unique per line received, including exact duplicate copies.
+        data_tests: [not_null, unique]
+      - name: received_date
+        description: From the bordereau manifest. NULL means a file arrived that the manifest doesn't list.
+        data_tests: [not_null]
+
+  - name: int_claims_deduplicated
+    description: int_claims_unioned with exact duplicates and resubmissions flagged, not removed.
+    columns:
+      - name: claim_line_id
+        data_tests: [not_null, unique]
+      - name: duplicate_of_claim_id
+        description: For a flagged duplicate, the claim reference it copies.
+
+  - name: int_claims_matched
+    description: >
+      Every claim line matched to members, policies, approved pre-auths, the
+      procedure code list and the payments ledger, with one true/false flag
+      per check and is_clean when none fails.
+    columns:
+      - name: claim_line_id
+        data_tests: [not_null, unique]
+      - name: is_clean
+        data_tests: [not_null]
