@@ -176,7 +176,7 @@ Hospital A was the worked example; the rest follow the same pattern.
 - [x] `stg_partner_bordereaux__hospital_c_claims`: rename to the shared column names, trim spaces, upper-case codes
 - [x] `stg_medicover_core__members`, `__policies`, `__providers`, `__pre_authorisations`, `__payments_ledger`, plus the two reference code tables and `bordereau_manifest`
 - [x] Tests in a `.yml` file for each, using the severity rule in `_partner_bordereaux__models.yml`
-- [x] `dbt build` runs clean (warnings are fine, errors are not)
+- [ ] `dbt build` runs clean (warnings are fine, errors are not)
 
 All three hospital staging models must end with **the same columns in the same
 order** (listed in the data dictionary). In Step 3, they get unioned.
