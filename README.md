@@ -13,8 +13,8 @@ known, logged errors, so the tests can be shown to catch every one of them.
 
 | Step | What | Status |
 |---|---|---|
-| 1 | Design and fake data: generator with injected errors, data dictionary | Done |
-| 2 | Snowflake setup, sources and staging for the three hospital formats and core tables | Done |
+| 1 | Design and fake data: generator with injected errors, data dictionary | Models written; first full build on Snowflake pending |
+| 2 | Snowflake setup, sources and staging for the three hospital formats and core tables | Models written; first full build on Snowflake pending |
 | 3 | Intermediate: union, de-duplicate, match to pre-auths and payments | |
 | 4 | Tests: prove every row in `injected_errors.csv` is caught | |
 | 5 | Marts: claims fact, member and provider dims, SCD2 policy snapshot, incremental monthly load, exceptions mart | |
