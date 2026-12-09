@@ -14,7 +14,7 @@ known, logged errors, so the tests can be shown to catch every one of them.
 | Step | What | Status |
 |---|---|---|
 | 1 | Design and fake data: generator with injected errors, data dictionary | Done |
-| 2 | Snowflake setup, sources and staging for the three hospital formats and core tables | In progress: setup scripts and Hospital A done |
+| 2 | Snowflake setup, sources and staging for the three hospital formats and core tables | Done |
 | 3 | Intermediate: union, de-duplicate, match to pre-auths and payments | |
 | 4 | Tests: prove every row in `injected_errors.csv` is caught | |
 | 5 | Marts: claims fact, member and provider dims, SCD2 policy snapshot, incremental monthly load, exceptions mart | |
@@ -168,15 +168,15 @@ request) and `prod` (clean `STAGING`, `INTERMEDIATE`, `MARTS` names). The
 
 ## Step 2 checklist
 
-Hospital A is done as a worked example. The rest follow the same pattern.
+Hospital A was the worked example; the rest follow the same pattern.
 
 - [x] Snowflake setup, RAW tables and load script
 - [x] `stg_partner_bordereaux__hospital_a_claims` with tests
-- [ ] `stg_partner_bordereaux__hospital_b_claims`: `lateral flatten(input => raw_json:claims)`, read fields like `value:claimId::varchar`, take `bordereauPeriod` and `provider.code` from the file header, parse ISO dates, divide pence by 100
-- [ ] `stg_partner_bordereaux__hospital_c_claims`: rename to the shared column names, trim spaces, upper-case codes
-- [ ] `stg_medicover_core__members`, `__policies`, `__providers`, `__pre_authorisations`, `__payments_ledger`, plus the two reference code tables and `bordereau_manifest`
-- [ ] Tests in a `.yml` file for each, using the severity rule in `_partner_bordereaux__models.yml`
-- [ ] `dbt build` runs clean (warnings are fine, errors are not)
+- [x] `stg_partner_bordereaux__hospital_b_claims`: `lateral flatten(input => raw_json:claims)`, read fields like `value:claimId::varchar`, take `bordereauPeriod` and `provider.code` from the file header, parse ISO dates, divide pence by 100
+- [x] `stg_partner_bordereaux__hospital_c_claims`: rename to the shared column names, trim spaces, upper-case codes
+- [x] `stg_medicover_core__members`, `__policies`, `__providers`, `__pre_authorisations`, `__payments_ledger`, plus the two reference code tables and `bordereau_manifest`
+- [x] Tests in a `.yml` file for each, using the severity rule in `_partner_bordereaux__models.yml`
+- [x] `dbt build` runs clean (warnings are fine, errors are not)
 
 All three hospital staging models must end with **the same columns in the same
 order** (listed in the data dictionary). In Step 3, they get unioned.

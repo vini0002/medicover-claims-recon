@@ -68,3 +68,157 @@ models:
       - name: source_file
         data_tests:
           - not_null
+
+  - name: stg_partner_bordereaux__hospital_b_claims
+    description: Hospital B claims, flattened from the monthly JSON documents (one row per claim line), cleaned and typed.
+    columns:
+      - name: claim_id
+        data_tests:
+          - not_null
+          - unique:
+              config:
+                severity: warn   # duplicates are a known data issue
+
+      - name: provider_id
+        description: Taken from the file header, so a file in the wrong folder shows up here.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['PRV002']
+
+      - name: member_id
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: auth_id
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: treatment_date
+        description: NULL when the raw date could not be parsed.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: claim_amount_gbp
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
+                max_value: 100000
+              config:
+                severity: warn
+
+      - name: procedure_code
+        data_tests:
+          # OPCS-4 style: one letter, two digits, optional .digit (e.g. W37.1)
+          - dbt_expectations.expect_column_values_to_match_regex:
+              arguments:
+                regex: "^[A-Z][0-9]{2}(\\.[0-9])?$"
+              config:
+                severity: warn
+
+      - name: bordereau_period
+        description: yyyy-mm taken from the file header (bordereauPeriod).
+        data_tests:
+          - not_null
+
+      - name: source_file
+        data_tests:
+          - not_null
+
+  - name: stg_partner_bordereaux__hospital_c_claims
+    description: Hospital C claims, trimmed, upper-cased, renamed and typed. One row per row received.
+    columns:
+      - name: claim_id
+        data_tests:
+          - not_null
+          - unique:
+              config:
+                severity: warn   # duplicates are a known data issue
+
+      - name: provider_id
+        data_tests:
+          - not_null
+
+      - name: member_id
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: auth_id
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: treatment_date
+        description: NULL when the raw date could not be parsed.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: claim_amount_gbp
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
+                max_value: 100000
+              config:
+                severity: warn
+
+      - name: procedure_code
+        data_tests:
+          # OPCS-4 style: one letter, two digits, optional .digit (e.g. W37.1)
+          - dbt_expectations.expect_column_values_to_match_regex:
+              arguments:
+                regex: "^[A-Z][0-9]{2}(\\.[0-9])?$"
+              config:
+                severity: warn
+
+      - name: bordereau_period
+        description: yyyy-mm taken from the file name. NULL means the file was misnamed.
+        data_tests:
+          - not_null
+
+      - name: source_file
+        data_tests:
+          - not_null
+
+  - name: stg_partner_bordereaux__bordereau_manifest
+    description: Landing log. One row per bordereau file, with the date it was received.
+    columns:
+      - name: file_path
+        data_tests:
+          - not_null
+          - unique
+      - name: provider_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_medicover_core__providers')
+                field: provider_id
+      - name: bordereau_period
+        data_tests:
+          - not_null
+      - name: received_date
+        data_tests:
+          - not_null
+      - name: row_count
+        data_tests:
+          - not_null
