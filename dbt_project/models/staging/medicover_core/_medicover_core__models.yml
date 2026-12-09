@@ -1,0 +1,130 @@
+version: 2
+
+# MediCover's own systems are trusted. Every test here is severity: error
+# (the default): if one fails, our own data is broken and the run should stop.
+# Hospital data, by contrast, is tested at warn in _partner_bordereaux__models.yml.
+
+models:
+  - name: stg_medicover_core__members
+    description: One row per member.
+    columns:
+      - name: member_id
+        data_tests: [not_null, unique]
+      - name: date_of_birth
+        data_tests: [not_null]
+      - name: sex
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['F', 'M']
+
+  - name: stg_medicover_core__policies
+    description: One row per annual policy period.
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "end_date >= start_date"
+    columns:
+      - name: policy_id
+        data_tests: [not_null, unique]
+      - name: member_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_medicover_core__members')
+                field: member_id
+      - name: plan_level
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Essential', 'Standard', 'Premier']
+      - name: start_date
+        data_tests: [not_null]
+      - name: end_date
+        data_tests: [not_null]
+      - name: policy_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Active', 'Expired', 'Lapsed']
+
+  - name: stg_medicover_core__providers
+    description: The three partner hospital groups.
+    columns:
+      - name: provider_id
+        data_tests: [not_null, unique]
+
+  - name: stg_medicover_core__pre_authorisations
+    description: One row per pre-authorisation request. Only Approved ones can be matched to a claim.
+    columns:
+      - name: auth_id
+        data_tests: [not_null, unique]
+      - name: member_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_medicover_core__members')
+                field: member_id
+      - name: policy_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_medicover_core__policies')
+                field: policy_id
+      - name: provider_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_medicover_core__providers')
+                field: provider_id
+      - name: procedure_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_medicover_core__ref_procedure_codes')
+                field: procedure_code
+      - name: approved_amount_gbp
+        description: NULL when the request was declined.
+      - name: auth_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Approved', 'Declined']
+
+  - name: stg_medicover_core__payments_ledger
+    description: One row per payment. claim_id is the hospital's claim reference.
+    columns:
+      - name: payment_id
+        data_tests: [not_null, unique]
+      - name: claim_id
+        data_tests: [not_null]
+      - name: provider_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_medicover_core__providers')
+                field: provider_id
+      - name: amount_paid_gbp
+        data_tests: [not_null]
+      - name: payment_date
+        data_tests: [not_null]
+      - name: payment_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Bordereau settlement', 'Manual out-of-cycle']
+
+  - name: stg_medicover_core__ref_procedure_codes
+    description: Reference list of OPCS-4 style procedure codes.
+    columns:
+      - name: procedure_code
+        data_tests: [not_null, unique]
+
+  - name: stg_medicover_core__ref_diagnosis_codes
+    description: Reference list of ICD-10 diagnosis codes.
+    columns:
+      - name: diagnosis_code
+        data_tests: [not_null, unique]
