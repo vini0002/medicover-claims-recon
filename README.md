@@ -16,7 +16,7 @@ known, logged errors, so the tests can be shown to catch every one of them.
 | 1 | Design and fake data: generator with injected errors, data dictionary | Done |
 | 2 | Snowflake setup, sources and staging for the three hospital formats and core tables | Done |
 | 3 | Intermediate: union, de-duplicate, match to pre-auths and payments | Done (built on Snowflake) |
-| 4 | Tests: prove every row in `injected_errors.csv` is caught | |
+| 4 | Tests: prove every row in `injected_errors.csv` is caught | Written; first build on Snowflake pending |
 | 5 | Marts: claims fact, member and provider dims, SCD2 policy snapshot, incremental monthly load, exceptions mart | |
 | 6 | CI/CD, dbt docs, exposure to Power BI, final README | |
 
@@ -196,6 +196,38 @@ fails the build.
 Run against the generated data, the eight flags pick out exactly the 204
 lines in `injected_errors.csv`, with no clean line flagged and no line
 flagged twice.
+
+## Step 4: proving the tests catch every planted error
+
+The generator's answer key is also written to `dbt_project/seeds/injected_errors.csv`,
+so dbt loads it as a seed and compares it with what the pipeline flagged.
+
+| Piece | Type | What it does |
+|---|---|---|
+| `int_claim_exceptions` | model | One row per failed check per claim line, with the same error names as the answer key and a plain-English detail |
+| `audit_injected_error_reconciliation` | model (table) | Planted vs flagged, per error type and claim reference |
+| `audit_injected_error_coverage` | model (table) | One row per error type: injected, caught, missed, false positives, coverage % |
+| `assert_every_injected_error_is_caught` | singular test, error | Fails on any planted error the pipeline missed |
+| `assert_no_clean_claim_is_flagged` | singular test, error | Fails on any clean claim the pipeline flagged |
+| `is_clean` on `int_claims_matched` | threshold test | Warns when any line fails a check; errors if more than 307 (10%) do, because then a feed is broken |
+| `equal_rowcount`, `expect_column_pair_values_A_to_be_greater_than_B` | dbt_utils / dbt-expectations | No join fans out; nothing is billed before it was treated |
+
+Every test stores its failing rows (`store_failures: true`), so a warning
+can be opened as a table in Snowflake.
+
+Expected coverage, checked offline against the generated data:
+
+| Error type | Injected | Caught | Missed | False positives |
+|---|---:|---:|---:|---:|
+| already_paid | 18 | 18 | 0 | 0 |
+| amount_exceeds_preauth | 36 | 36 | 0 | 0 |
+| duplicate_exact | 30 | 30 | 0 | 0 |
+| duplicate_new_ref | 24 | 24 | 0 | 0 |
+| invalid_procedure_code | 27 | 27 | 0 | 0 |
+| missing_member_id | 24 | 24 | 0 | 0 |
+| no_matching_preauth | 24 | 24 | 0 | 0 |
+| outside_policy_dates | 21 | 21 | 0 | 0 |
+| **Total** | **204** | **204** | **0** | **0** |
 
 ## CI
 

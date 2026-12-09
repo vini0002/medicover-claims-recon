@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: audit_injected_error_reconciliation
+    description: >
+      Planted errors (from the injected_errors seed) side by side with what the
+      pipeline flagged, per error type and claim reference. Feeds the two proof
+      tests in tests/.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [error_type, provider_id, bordereau_period, claim_id]
+
+  - name: audit_injected_error_coverage
+    description: One row per error type with injected, caught, missed and false-positive counts.
+    columns:
+      - name: error_type
+        data_tests: [not_null, unique]
+      - name: coverage_pct
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 100
+                max_value: 100

@@ -668,6 +668,12 @@ def generate(seed: int, n_members: int, data_dir: Path) -> None:
     write_reference_tables(ds, raw)
     manifest = write_bordereaux(ds, raw, seed, rng)
     errors = write_injected_errors(ds, data_dir / "injected_errors.csv")
+    # The same answer key as a dbt seed, so the Step 4 tests can join to it.
+    # Only for the default data dir: a custom run must not overwrite the seed.
+    if data_dir.resolve() == (PROJECT_ROOT / "data").resolve():
+        seed_path = PROJECT_ROOT / "dbt_project" / "seeds" / "injected_errors.csv"
+        seed_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(data_dir / "injected_errors.csv", seed_path)
 
     print_summary(ds, manifest, errors)
 

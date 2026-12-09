@@ -28,7 +28,7 @@ jobs:
         run: python data_generator/verify.py
 
       - name: Committed data is up to date
-        run: git diff --exit-code -- data/
+        run: git diff --exit-code -- data/ dbt_project/seeds/
 
   dbt-build:
     runs-on: ubuntu-latest

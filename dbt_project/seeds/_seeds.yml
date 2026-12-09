@@ -1,0 +1,37 @@
+version: 2
+
+seeds:
+  - name: injected_errors
+    description: >
+      The answer key: every claim line the generator broke on purpose, one row
+      per broken line. Written by data_generator/generate.py (a copy of
+      data/injected_errors.csv). Step 4 proves the pipeline flags exactly these.
+    config:
+      column_types:
+        error_id: varchar
+        error_type: varchar
+        provider_id: varchar
+        source_file: varchar
+        bordereau_period: varchar
+        claim_reference: varchar
+        related_claim_reference: varchar
+        auth_reference: varchar
+        true_member_id: varchar
+        error_detail: varchar
+        expected_check: varchar
+    columns:
+      - name: error_id
+        data_tests: [not_null, unique]
+      - name: error_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - duplicate_exact
+                  - duplicate_new_ref
+                  - missing_member_id
+                  - invalid_procedure_code
+                  - amount_exceeds_preauth
+                  - outside_policy_dates
+                  - no_matching_preauth
+                  - already_paid

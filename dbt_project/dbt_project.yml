@@ -29,6 +29,10 @@ models:
     marts:
       +materialized: table
       +schema: marts
+    audit:
+      # Proof that the tests catch every planted error (Step 4).
+      +materialized: table
+      +schema: audit
 
 seeds:
   medicover_claims_recon:

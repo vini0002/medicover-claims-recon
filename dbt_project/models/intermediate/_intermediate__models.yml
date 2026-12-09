@@ -22,6 +22,19 @@ models:
         description: For a flagged duplicate, the claim reference it copies.
 
   - name: int_claims_matched
+    data_tests:
+      # A join that fans out would duplicate claim lines.
+      - dbt_utils.equal_rowcount:
+          arguments:
+            compare_model: ref('int_claims_unioned')
+      # Hospitals bill after treatment, never before.
+      - dbt_expectations.expect_column_pair_values_A_to_be_greater_than_B:
+          arguments:
+            column_A: received_date
+            column_B: treatment_date
+            or_equal: true
+          config:
+            severity: warn
     description: >
       Every claim line matched to members, policies, approved pre-auths, the
       procedure code list and the payments ledger, with one true/false flag
@@ -30,4 +43,41 @@ models:
       - name: claim_line_id
         data_tests: [not_null, unique]
       - name: is_clean
-        data_tests: [not_null]
+        description: True when no check failed.
+        data_tests:
+          - not_null
+          # Bad hospital lines are expected, so up to 10% only warns. More
+          # than that (307 of ~3,075) means a feed is broken: stop the run.
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "= true"
+              config:
+                severity: error
+                warn_if: ">0"
+                error_if: ">307"
+
+  - name: int_claim_exceptions
+    description: >
+      One row per failed check per claim line, with error_type named as in the
+      answer key and a plain-English exception_detail. Clean lines have no rows.
+    columns:
+      - name: claim_line_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_claims_matched')
+                field: claim_line_id
+      - name: error_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - duplicate_exact
+                  - duplicate_new_ref
+                  - missing_member_id
+                  - invalid_procedure_code
+                  - amount_exceeds_preauth
+                  - outside_policy_dates
+                  - no_matching_preauth
+                  - already_paid
